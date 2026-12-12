@@ -25,26 +25,26 @@
 #include <thread>
 #include <cstring>
 
-#define OFFSET_SERVER_CONSTRUCTOR HOOK_OFFSET(0x140BC6370)
-#define OFFSET_SERVER_START HOOK_OFFSET(0x140BD17E0)
-#define OFFSET_SERVER_UPDATEPASSPREFRAME HOOK_OFFSET(0x146860470)
-#define OFFSET_SERVERLEVEL_UPDATELOAD HOOK_OFFSET(0x140BD3360)
+#define OFFSET_SERVER_CONSTRUCTOR HOOK_OFFSET(0x140BC7D70)
+#define OFFSET_SERVER_START HOOK_OFFSET(0x140BD31E0)
+#define OFFSET_SERVER_UPDATEPASSPREFRAME HOOK_OFFSET(0x140BD48A0)
+#define OFFSET_SERVERLEVEL_UPDATELOAD HOOK_OFFSET(0x140BD4D60)
 
-#define OFFSET_SERVERPLAYER_SETTEAMID HOOK_OFFSET(0x140BE9C10)
-#define OFFSET_SERVERPLAYER_LEAVEINGAME HOOK_OFFSET(0x146876310)
-#define OFFSET_SERVERPLAYER_DISCONNECT HOOK_OFFSET(0x140BDDBE0)
+#define OFFSET_SERVERPLAYER_SETTEAMID HOOK_OFFSET(0x140BEB610)
+#define OFFSET_SERVERPLAYER_LEAVEINGAME HOOK_OFFSET(0x140BE4650)
+#define OFFSET_SERVERPLAYER_DISCONNECT HOOK_OFFSET(0x140BDF5E0)
 
-#define OFFSET_SERVERPEER_DELETECONNECTION HOOK_OFFSET(0x146C3A900)
+#define OFFSET_SERVERPEER_DELETECONNECTION HOOK_OFFSET(0x140D5E460)
 
-#define OFFSET_SERVERCONNECTION_DISCONNECT HOOK_OFFSET(0x140BF01D0)
-#define OFFSET_SERVERCONNECTION_KICKPLAYER HOOK_OFFSET(0x14688DB50)
-#define OFFSET_SERVERCONNECTION_ONCREATEPLAYERMESSAGE HOOK_OFFSET(0x140BF33B0)
+#define OFFSET_SERVERCONNECTION_DISCONNECT HOOK_OFFSET(0x140BF1BD0)
+#define OFFSET_SERVERCONNECTION_KICKPLAYER HOOK_OFFSET(0x140BF4290)
+#define OFFSET_SERVERCONNECTION_ONCREATEPLAYERMESSAGE HOOK_OFFSET(0x140BF4DB0)
 
-#define OFFSET_SERVERPLAYERMANAGER_DELETEPLAYER HOOK_OFFSET(0x140BDD950)
+#define OFFSET_SERVERPLAYERMANAGER_DELETEPLAYER HOOK_OFFSET(0x140BDF350)
 
-#define OFFSET_APPLY_SETTINGS HOOK_OFFSET(0x1401B31B0)
+#define OFFSET_APPLY_SETTINGS HOOK_OFFSET(0x1401B32F0)
 
-#define OFFSET_SERVER_PATCH 0x140A92F71
+#define OFFSET_SERVER_PATCH 0x140A946F1
 
 namespace Kyber
 {
@@ -885,36 +885,36 @@ HookTemplate clientServerHookOffsets[] = {
     { OFFSET_SERVER_START, ServerStartHk },
     { OFFSET_SERVERPLAYER_SETTEAMID, ServerPlayerSetTeamIdHk },
     { OFFSET_APPLY_SETTINGS, SettingsManagerApplyHk },
-    { HOOK_OFFSET(0x1478F8440), PresenceBackendManagerAddBackendHk },
-    { HOOK_OFFSET(0x1418CA790), LoadSomethingHk },
-    //{ HOOK_OFFSET(0x145FE09E0), ProtoHttpControlHk },
-    //{ HOOK_OFFSET(0x145FE1920), ProtoHttpPostHk },
-    //{ HOOK_OFFSET(0x145FE2990), ProtoHttpUpdateHk },
-    //{ HOOK_OFFSET(0x145FEEA40), ProtoSSLUpdateRecvServerCertHk },
-    { HOOK_OFFSET(0x140D4E1D0), MessageStreamAddMessageHk },
+    { HOOK_OFFSET(0x141337E30), PresenceBackendManagerAddBackendHk },
+    { HOOK_OFFSET(0x1418CAA40), LoadSomethingHk },
+    //{ HOOK_OFFSET(0x140757210), ProtoHttpControlHk },
+    //{ HOOK_OFFSET(0x140757930), ProtoHttpPostHk },
+    //{ HOOK_OFFSET(0x140758060), ProtoHttpUpdateHk },
+    //{ HOOK_OFFSET(0x14075F7E0), ProtoSSLUpdateRecvServerCertHk },
+    { HOOK_OFFSET(0x140D4FC90), MessageStreamAddMessageHk },
     { OFFSET_SERVERCONNECTION_ONCREATEPLAYERMESSAGE, ServerConnectionOnCreatePlayerMessageHk },
     { OFFSET_SERVER_UPDATEPASSPREFRAME, ServerUpdatePassPreFrameHk },
     { OFFSET_SERVERLEVEL_UPDATELOAD, ServerLevelUpdateLoadHk },
-    { HOOK_OFFSET(0x140BCF350), ServerLoadLevelMessagePostHk },
-    { HOOK_OFFSET(0x14193DA20), ServerSendChatMessageHk },
-    { HOOK_OFFSET(0x14843AF70), OnlineServerPlayerExtentUpdateHk },
+    { HOOK_OFFSET(0x140BD0D50), ServerLoadLevelMessagePostHk },
+    { HOOK_OFFSET(0x14193DCC0), ServerSendChatMessageHk },
+    { HOOK_OFFSET(0x1418F5D80), OnlineServerPlayerExtentUpdateHk },
 };
 
 HookTemplate dedicatedServerHookOffsets[] = {
     { OFFSET_SERVER_CONSTRUCTOR, ServerCtorHk },
     { OFFSET_SERVERPLAYER_SETTEAMID, ServerPlayerSetTeamIdHk },
-    { HOOK_OFFSET(0x1484213F0), GetSocketManagerHk },
-    { HOOK_OFFSET(0x1478F8440), PresenceBackendManagerAddBackendHk },
-    { HOOK_OFFSET(0x1418CA790), LoadSomethingHk },
+    { HOOK_OFFSET(0x1418DA7C0), GetSocketManagerHk },
+    { HOOK_OFFSET(0x141337E30), PresenceBackendManagerAddBackendHk },
+    { HOOK_OFFSET(0x1418CAA40), LoadSomethingHk },
     //{ OFFSET_SERVERCONNECTION_KICKPLAYER, ServerConnectionKickPlayerHk },
-    { HOOK_OFFSET(0x140D4E1D0), MessageStreamAddMessageHk },
-    { HOOK_OFFSET(0x1418D3380), CreatePresenceBackendHk },
+    { HOOK_OFFSET(0x140D4FC90), MessageStreamAddMessageHk },
+    { HOOK_OFFSET(0x1418D3630), CreatePresenceBackendHk },
     //{ OFFSET_APPLY_SETTINGS, SettingsManagerApplyHk },
     { OFFSET_SERVERCONNECTION_ONCREATEPLAYERMESSAGE, ServerConnectionOnCreatePlayerMessageHk },
     { OFFSET_SERVER_UPDATEPASSPREFRAME, ServerUpdatePassPreFrameHk },
-    { HOOK_OFFSET(0x140BCF350), ServerLoadLevelMessagePostHk },
-    { HOOK_OFFSET(0x14193DA20), ServerSendChatMessageHk },
-    { HOOK_OFFSET(0x14843AF70), OnlineServerPlayerExtentUpdateHk },
+    { HOOK_OFFSET(0x140BD0D50), ServerLoadLevelMessagePostHk },
+    { HOOK_OFFSET(0x14193DCC0), ServerSendChatMessageHk },
+    { HOOK_OFFSET(0x1418F5D80), OnlineServerPlayerExtentUpdateHk },
 };
 
 void Server::InitializeGameHooks()
@@ -958,17 +958,17 @@ void Server::DisableGameHooks()
 void Server::InitializeGamePatches()
 {
     BYTE dataPatch[] = { 0xEB };
-    MemoryUtils::Patch(HOOK_OFFSET(0x1454DCC9D), (void*)dataPatch, sizeof(dataPatch));
+    MemoryUtils::Patch(HOOK_OFFSET(0x14024D3FD), (void*)dataPatch, sizeof(dataPatch));
 
     if (g_program->m_isDedicatedServer)
     {
-        MemoryUtils::Nop(HOOK_OFFSET(0x146860582), 3);
-        MemoryUtils::Nop(HOOK_OFFSET(0x1418E3F3C), 16);
-        MemoryUtils::Nop(HOOK_OFFSET(0x1453B2163), 3);
+        MemoryUtils::Nop(HOOK_OFFSET(0x140BD49B2), 3);
+        MemoryUtils::Nop(HOOK_OFFSET(0x1418E421C), 16);
+        MemoryUtils::Nop(HOOK_OFFSET(0x14019A2A3), 3);
 
         BYTE ptch[] = { 0xE9, 0xEF, 0x00 };
-        MemoryUtils::Patch(HOOK_OFFSET(0x14183D533), (void*)ptch, sizeof(ptch));
-        MemoryUtils::Patch(HOOK_OFFSET(0x140249606), (void*)dataPatch, sizeof(dataPatch));
+        MemoryUtils::Patch(HOOK_OFFSET(0x14183D7E3), (void*)ptch, sizeof(ptch));
+        MemoryUtils::Patch(HOOK_OFFSET(0x140249A86), (void*)dataPatch, sizeof(dataPatch));
         return;
     }
 

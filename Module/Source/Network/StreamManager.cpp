@@ -10,7 +10,7 @@
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x146C38B40, void, StreamManagerEngine_addManager, void* engine, void* manager)
+TL_DECLARE_FUNC(0x140D5D070, void, StreamManagerEngine_addManager, void* engine, void* manager)
 
 uint32_t GetRequiredBits(uint32_t value)
 {
@@ -81,8 +81,8 @@ void ClientConnectionOnInitManagersHk(ClientConnection* connection)
 
 void StreamManagerKyberEvent::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x14688F550), ServerConnectionOnInitManagersHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1469F4CB0), ClientConnectionOnInitManagersHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x140BF5D10), ServerConnectionOnInitManagersHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x140CB9740), ClientConnectionOnInitManagersHk);
 }
 
 void ServerStreamedEventManager::SendInternal(ServerConnection* connection, std::type_index typeId, KyberStreamedEvent* event)

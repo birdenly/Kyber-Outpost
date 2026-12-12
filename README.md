@@ -26,7 +26,7 @@
 
 ## Overview
 
-**Kyber Outpost** is a LAN version of [Kyber](https://github.com/ArmchairDevelopers/Kyber). It uses a combination of **anadius EA emulator** + Kyber to launch the game and lets you host or join matches on the same network, besides mods and generating your denuvo tokens nothing else in the launcher requires internet. Kyber Outpost still needs a legit copy with valid denuvo tokens, this will not change, this isnt a crack.
+**Kyber Outpost** is a LAN version of [Kyber](https://github.com/ArmchairDevelopers/Kyber). It uses a combination of **anadius EA emulator** + Kyber to launch the game and lets you host or join matches on the same network. Besides downloading mods, nothing in the launcher requires internet. Kyber Outpost targets the latest updated (no-Denuvo) build of STAR WARS Battlefront II.
 
 Kyber Outpost adds these features to the original Kyber workflow:
 
@@ -34,22 +34,19 @@ Kyber Outpost adds these features to the original Kyber workflow:
 - **Local player profiles:** choose a nickname in the Launcher at the start or by clicking on your username top right.
 - **LAN mod sharing:** synchronize the host's selected mods over the local network. This mean one player can download the mods and transfer to others instead of, for example, downloading 4x.
 - **Portable installation:** runs Kyber Outpost directly from the game folder, with automatic detection of the adjacent executable.
-- **Automatic emulator configuration:** maintain `anadius.cfg`, including file hashes, the local player profile, and the computer's existing activation.
-- **Standalone local launch:** start games without an EA account. The game still needs to be legit and generate denuvo token of its own.
+- **Automatic emulator configuration:** maintain `anadius.cfg` with the local player profile and `Kyber.dll` path.
+- **Standalone local launch:** start games without an EA account.
 
-Matches use your local network. Internet is needed for installation, denuvo activation from legit game, and downloading new mods.
+Matches use your local network. Internet is only needed for installing/updating the game and downloading new mods.
 
 ## How to play
 
 Repeat setup on each computer that will join the match.
 
-### 1. Install and activate the game
+### 1. Install the game
 
-1. Install **STAR WARS Battlefront II (2017)** through the store where you own it.
-2. Launch the original game through that store with internet available and wait until it reaches the main menu.
-3. Close
-
-Kyber Outpost reuses the existing Denuvo activation on each computer. It does not create or renew an activation. If it expires or is rejected, launch the original game through its store again.
+1. Install **STAR WARS Battlefront II (2017)** and make sure it is updated to the latest (no-Denuvo) version.
+2. Close the game and any store launcher before continuing.
 
 ### 2. Install Outpost
 
@@ -70,7 +67,7 @@ Both tools are by **anadius** and are obtained separately. Links will not be giv
 
 ### 3. Prepare the game
 
-1. Close the game and Outpost. Start with the original `starwarsbattlefrontii.exe` in the game folder just to make sure you generate the denuvo token.
+1. Close the game and Outpost. Make sure the original, updated `starwarsbattlefrontii.exe` is in the game folder.
 2. Run **[setup_outpost.bat](tool/setup_outpost.bat)** from that folder.
 3. Wait for **Setup complete**. After the Unwrapper succeeds, the BAT saves the original as `starwarsbattlefrontii.exe.backup` and replaces the game executable with the prepared output, keeping the name **`starwarsbattlefrontii.exe`** so Kyber Outpost recognizes it.
 
@@ -80,7 +77,6 @@ Your folder should now contain the prepared game executable, `anadius64.dll`, an
 STAR WARS Battlefront II\
 |-- starwarsbattlefrontii.exe
 |-- starwarsbattlefrontii.exe.backup
-|-- dbdata.dll
 |-- anadius64.dll
 |-- kyber_launcher.exe
 |-- Kyber.dll
@@ -161,8 +157,7 @@ Unlike KYBER (which used its own registered SSO key), **Kyber Outpost** authenti
 | Game not found | Place the Launcher beside `starwarsbattlefrontii.exe`, or check the game's Windows installation record. |
 | Unwrapper fails | Check its output, support files, and that the input is the original executable. |
 | Configuration cannot be saved | Give your Windows user Modify permission for the game folder and `anadius.cfg`. Program Files gave me problems with this. |
-| Activation missing or rejected | Restore the original executable, run the game through the official store on this computer, then repeat. This is related to denuvo, the game needs to be legit. |
-| Bad DLL hash | Start through Outpost to calculate the hashes. Check that `dbdata.dll` exists in the game folder. |
+| Crash on startup / mismatched game version | Make sure the game is updated to the latest no-Denuvo build. Older Denuvo executables have different memory offsets and are not compatible with this `Kyber.dll`. |
 | Room missing or connection fails | Check both firewalls, the host's IP address, and Wi-Fi client isolation. Try DIRECT IP. |
 | Missing VanillaBundleAggregation.kb | Supply the compatible file next to `Kyber.dll` or launch without mods. This also applies to players joining with `kyber_cli`, which needs the file whenever the host has mods. |
 

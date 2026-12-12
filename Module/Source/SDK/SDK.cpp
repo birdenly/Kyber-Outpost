@@ -13,44 +13,44 @@
 
 namespace Kyber
 {
-void** g_entityWorld = (void**)0x143FCB370;
-GameWorld** g_gameWorld = (GameWorld**)0x143EEC298;
-void** g_gameContext = (void**)0x143EFABD0;
+void** g_entityWorld = (void**)0x143FCD540;
+GameWorld** g_gameWorld = (GameWorld**)0x143EEE468;
+void** g_gameContext = (void**)0x143EFCDA0;
 
-PlayerExtentRegistration* ClientGamePlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143A8A3E0);
+PlayerExtentRegistration* ClientGamePlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143A8C3E0);
 
-PlayerExtentRegistration* ServerGamePlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143A8C2A0);
-PlayerExtentRegistration* OnlineServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB4F30);
-PlayerExtentRegistration* ServerPlayerCustomizationExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB7470);
-PlayerExtentRegistration* WSServerPlayerAbilityExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB5F50);
-PlayerExtentRegistration* PersistenceServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB4900);
-PlayerExtentRegistration* SoldierServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AAD370);
+PlayerExtentRegistration* ServerGamePlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143A8E2B0);
+PlayerExtentRegistration* OnlineServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB6F30);
+PlayerExtentRegistration* ServerPlayerCustomizationExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB9470);
+PlayerExtentRegistration* WSServerPlayerAbilityExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB7F50);
+PlayerExtentRegistration* PersistenceServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AB6900);
+PlayerExtentRegistration* SoldierServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x143AAF370);
 
-TL_DECLARE_FUNC(0x140C45C30, __int64, ServerTeleportEntity_clearNewPosition, void* inst, void* character, void* vehicle,
+TL_DECLARE_FUNC(0x140C47630, __int64, ServerTeleportEntity_clearNewPosition, void* inst, void* character, void* vehicle,
     const LinearTransform& transform);
 
 TL_DECLARE_FUNC(
-    0x140AF1290, void, ClientCharacterEntity_onSetNetState, ClientCharacterEntity* inst, const CharacterEntityNetState& netState, __int64 a3);
+    0x140AF2A10, void, ClientCharacterEntity_onSetNetState, ClientCharacterEntity* inst, const CharacterEntityNetState& netState, __int64 a3);
 
-TL_DECLARE_FUNC(0x148373280, void, WeaponFiring_setPrimaryAmmoMags, const WeaponFiring* inst, int mags);
-TL_DECLARE_FUNC(0x146C500C0, void, IServerNetworkable_stateChanged, void* gameContext, uint16_t flags);
+TL_DECLARE_FUNC(0x14185CD00, void, WeaponFiring_setPrimaryAmmoMags, const WeaponFiring* inst, int mags);
+TL_DECLARE_FUNC(0x140D71080, void, IServerNetworkable_stateChanged, void* gameContext, uint16_t flags);
 
-TL_DECLARE_FUNC(0x141128770, bool, SimpleEntityOwner_internalDestroyEntity, void* inst, EntityBase* entity);
-TL_DECLARE_FUNC(0x1470BC9B0, bool, SimpleEntityOwner_destroyOwnedEntities, void* inst, Realm realm);
-TL_DECLARE_FUNC(0x1470BC620, void, SimpleEntityOwner_deinitOwnedEntities, void* inst, void* info);
+TL_DECLARE_FUNC(0x14112A230, bool, SimpleEntityOwner_internalDestroyEntity, void* inst, EntityBase* entity);
+TL_DECLARE_FUNC(0x141124E50, bool, SimpleEntityOwner_destroyOwnedEntities, void* inst, Realm realm);
+TL_DECLARE_FUNC(0x141124DE0, void, SimpleEntityOwner_deinitOwnedEntities, void* inst, void* info);
 
 typedef __int64(__fastcall* SpatialEntity_getTransform_t)(const void* inst, LinearTransform& transform);
 typedef __int64(__fastcall* SpatialEntity_setTransform_t)(void* inst, const LinearTransform& transform);
 
-TL_DECLARE_FUNC(0x14116F610, bool, Entity_init, EntityBase* inst, EntityInitInfo* info);
-TL_DECLARE_FUNC(0x1469DAF40, EntityInitInfo*, EntityInitInfo_ctor, EntityInitInfo* inst, Realm realm, void* context);
+TL_DECLARE_FUNC(0x1411710D0, bool, Entity_init, EntityBase* inst, EntityInitInfo* info);
+TL_DECLARE_FUNC(0x140CA49B0, EntityInitInfo*, EntityInitInfo_ctor, EntityInitInfo* inst, Realm realm, void* context);
 
-TL_DECLARE_FUNC(0x14114C290, void, FullEntityBus_internalFireEvent, EntityBus* inst, const DataContainer* data, EntityEvent* event);
+TL_DECLARE_FUNC(0x14114DD50, void, FullEntityBus_internalFireEvent, EntityBus* inst, const DataContainer* data, EntityEvent* event);
 TL_DECLARE_FUNC(
-    0x141180770, void, EventAndPropertyModificationQueue_registerEvent, Realm realm, EntityBase* target, EntityEvent* entityEvent);
+    0x141182230, void, EventAndPropertyModificationQueue_registerEvent, Realm realm, EntityBase* target, EntityEvent* entityEvent);
 
 TL_DECLARE_FUNC(
-    0x1471E1410, EntityBase*, EntityBus_convertDataToEntity, const EntityBus* inst, const DataContainer* data, bool allowNonRegisteredData);
+    0x14114B8E0, EntityBase*, EntityBus_convertDataToEntity, const EntityBus* inst, const DataContainer* data, bool allowNonRegisteredData);
 
 static constexpr uint32_t __declspec(align(16)) g_emptyArray[8] = {};
 void* ArrayBase::emptyArrayBegin()

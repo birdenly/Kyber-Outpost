@@ -26,8 +26,8 @@ void operator delete(void* ptr, Kyber::MemoryArena* arena)
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x14541CD00, void*, MemoryArena_alloc, MemoryArena* arena, size_t size, size_t alignment);
-TL_DECLARE_FUNC(0x1401C8100, void, MemoryArena_free, MemoryArena* arena, void* mem);
+TL_DECLARE_FUNC(0x1401C7460, void*, MemoryArena_alloc, MemoryArena* arena, size_t size, size_t alignment);
+TL_DECLARE_FUNC(0x1401C8240, void, MemoryArena_free, MemoryArena* arena, void* mem);
 
 void* MemoryArena::alloc(size_t size, size_t align)
 {
@@ -46,9 +46,9 @@ void MemoryArena::free(void* mem)
 
 void InitializeEASTL()
 {
-    EASTLArenaAllocator::s_allocateFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorAllocateFunc>(0x1454DF7B0);
-    EASTLArenaAllocator::s_allocateAlignFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorAllocateAlignFunc>(0x1454DF760);
-    EASTLArenaAllocator::s_deallocateFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorDeallocateFunc>(0x1454E2780);
+    EASTLArenaAllocator::s_allocateFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorAllocateFunc>(0x14024E420);
+    EASTLArenaAllocator::s_allocateAlignFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorAllocateAlignFunc>(0x14024E3D0);
+    EASTLArenaAllocator::s_deallocateFunc = reinterpret_cast<EASTLArenaAllocator::EASTLArenaAllocatorDeallocateFunc>(0x14024FDA0);
 }
 
 void MemoryLeakDb::AddEntry(size_t amount, const char* desc) 

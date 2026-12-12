@@ -8,7 +8,7 @@
 
 namespace Kyber
 {
-const TypeInfo* typeInfo_DataContainer = (const TypeInfo*)0x1443F5020;
+const TypeInfo* typeInfo_DataContainer = (const TypeInfo*)0x1443F7020;
 
 template<>
 void LuaUtils::Push<DataContainer*>(lua_State* L, DataContainer* value)
@@ -895,7 +895,7 @@ static int ValueTypeCreateFunc(lua_State* L)
 
 void LuaDataContainer::RegisterTypeConstructors(lua_State* L)
 {
-    TypeInfo* firstTypeInfo = (TypeInfo*)0x144742650;
+    TypeInfo* firstTypeInfo = (TypeInfo*)0x1447449C0;
     for (TypeInfo* info = firstTypeInfo; info; info = info->next)
     {
         const char* name = info->typeInfoData->name;

@@ -23,7 +23,7 @@
 
 #include <Windows.h>
 
-#define OFFSET_GAME_RENDERER 0x143FFBE10
+#define OFFSET_GAME_RENDERER 0x143FFDFD0
 
 namespace Kyber
 {
@@ -343,7 +343,7 @@ public:
     // Override this when necessary, this is just the base DataContainer TypeInfo
     TypeInfo* getType() const override
     {
-        return m_dcType != nullptr ? m_dcType : (TypeInfo*)0x1443F5020;
+        return m_dcType != nullptr ? m_dcType : (TypeInfo*)0x1443F7020;
     }
 
     TypeInfo* m_dcType = nullptr;
@@ -542,11 +542,11 @@ public:
     FBBitArray(uint32_t bitCount, MemoryArena* arena = nullptr);
     virtual ~FBBitArray() = default; // Gets set in Ctor()
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x1454600C0, void*, Init, (bitCount, arena), uint32_t bitCount, MemoryArena* arena)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1401E71B0, void*, Destroy, (arena), MemoryArena* arena)
-    KB_DECLARE_GAMEMEMBERFUNC(0x14545B4C0, bool, CopyTo, (dest), FBBitArray* dest)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EA294, void, Reset)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EA5C0, void, SetAllBits)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401E9200, void*, Init, (bitCount, arena), uint32_t bitCount, MemoryArena* arena)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401E72F0, void*, Destroy, (arena), MemoryArena* arena)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401E7490, bool, CopyTo, (dest), FBBitArray* dest)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EA3D4, void, Reset)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EA700, void, SetAllBits)
 
     uint32_t* m_bits;       // 0x08
     uint32_t m_defaultBits; // 0x10
@@ -555,7 +555,7 @@ public:
     __int64 pad_0020[2];    // 0x20
 
 private:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x14545A710, void*, Ctor)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401E6EA0, void*, Ctor)
 }; // Size: 0x30
 
 struct LevelSetupOption
@@ -568,10 +568,10 @@ struct LevelSetupOption
 class LevelSetup
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x14C53D220, void, Init)
-    KB_DECLARE_GAMEMEMBERFUNC(0x141136820, void, SetInclusionOptions, (inclusionOptions), const char* inclusionOptions)
-    KB_DECLARE_GAMEMEMBERFUNC(0x141136690, void, SetInclusionOption, (key, value), const char* key, const char* value)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1470C3010, const char*, GetInclusionOption, (key), const char* key)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x142B36740, void, Init)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1411382E0, void, SetInclusionOptions, (inclusionOptions), const char* inclusionOptions)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141138150, void, SetInclusionOption, (key, value), const char* key, const char* value)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141128C00, const char*, GetInclusionOption, (key), const char* key)
 
     void* vtable;            // 0x0000
     char* Name;              // 0x0008
@@ -668,7 +668,7 @@ public:
 class EngineConnection
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x146C3C790, class IStreamManager*, GetStreamManagerByName, (name), const char* name)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140D5EF10, class IStreamManager*, GetStreamManagerByName, (name), const char* name)
 
     char pad_0000[0x0588];       // 0x0000
     void* m_streamManagerEngine; // 0x0588
@@ -687,7 +687,7 @@ class ServerConnection : public EngineConnection
 {
 public:
     KB_DECLARE_GAMEMEMBERFUNC(
-        0x140BFA820, ServerPlayerConnection*, ValidateLocalPlayer, (playerId, allowFail), LocalPlayerId playerId, bool allowFail)
+        0x140BFC220, ServerPlayerConnection*, ValidateLocalPlayer, (playerId, allowFail), LocalPlayerId playerId, bool allowFail)
 
     void SafeDisconnect(const char* reasonText, SecureReason reason);
     void SafeDisconnect(const char* reasonText);
@@ -706,8 +706,8 @@ public:
 
 private:
     KB_DECLARE_GAMEMEMBERFUNC(
-        0x140BF6460, class ServerPlayer*, GetPlayerInternal, (playerId, allowFail), enum LocalPlayerId playerId, bool allowFail)
-    KB_DECLARE_GAMEMEMBERFUNC(0x14189EFB0, void, SendChatMessageInternal, (channel, message, senderOnlineId, recipientLocalPlayerId),
+        0x140BF7E60, class ServerPlayer*, GetPlayerInternal, (playerId, allowFail), enum LocalPlayerId playerId, bool allowFail)
+    KB_DECLARE_GAMEMEMBERFUNC(0x14189F260, void, SendChatMessageInternal, (channel, message, senderOnlineId, recipientLocalPlayerId),
         ChatChannel channel, const char* message, OnlineId& senderOnlineId, LocalPlayerId recipientLocalPlayerId)
 
     char pad_0590[0x230];                                                                        // 0x0590
@@ -723,19 +723,19 @@ private:
 class ClientConnection : public EngineConnection
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1469F0180, float, GetAverageLatency);
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140CB68D0, float, GetAverageLatency);
 };
 
 class OnlineManager
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x146375820, ClientConnection*, GetClientConnection);
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140903A90, ClientConnection*, GetClientConnection);
 };
 
 class MessageManager
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x1401F83F0, void, QueueMessage, (message, delayTime), class Message* message, float delayTime);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F8530, void, QueueMessage, (message, delayTime), class Message* message, float delayTime);
 };
 
 // To allow for SendMessage() in ServerPeer
@@ -746,9 +746,9 @@ public:
 class ServerPeer
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x146888E10, ServerConnection*, GetConnectionForPlayer, (player), const class ServerPlayer* player)
-    KB_DECLARE_GAMEMEMBERFUNC(0x146892CC0, void, SendMessage, (message), class Message* message)
-    KB_DECLARE_GAMEMEMBERFUNC(0x140BF03E0, void, ForceDisconnectAll, (reason, message), SecureReason reason, const char* message)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BF19B0, ServerConnection*, GetConnectionForPlayer, (player), const class ServerPlayer* player)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BF8B10, void, SendMessage, (message), class Message* message)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BF1DE0, void, ForceDisconnectAll, (reason, message), SecureReason reason, const char* message)
 
     char pad_0000[0x45A8];                          // 0x0000
     eastl::vector<ServerConnection*> m_connections; // 0x45A8
@@ -765,7 +765,7 @@ public:
 
     static ServerGameContext* Get()
     {
-        return *reinterpret_cast<ServerGameContext**>(0x143EC7238);
+        return *reinterpret_cast<ServerGameContext**>(0x143EC93B8);
     }
 
     ServerPlayerManager* GetPlayerManager()
@@ -876,7 +876,7 @@ public:
 
     static StateStreamAiming* Get()
     {
-        return *(StateStreamAiming**)0x14406E610;
+        return *(StateStreamAiming**)0x144070810;
     }
 }; // Size: 0x00C8
 
@@ -921,7 +921,7 @@ class ClientGamePlayerExtent : public ClientPlayerExtent
 public:
     KB_DECLARE_CLIENTPLAYEREXTENT_MEMBERS();
 
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1466C8020, TypeObject*, GetCharacter)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140AC0B80, TypeObject*, GetCharacter)
 };
 
 class ClientPlayer
@@ -1030,7 +1030,7 @@ public:
 
     static ClientGameContext* Get()
     {
-        return *reinterpret_cast<ClientGameContext**>(0x143EE7858);
+        return *reinterpret_cast<ClientGameContext**>(0x143EE9A28);
     }
 };
 
@@ -1212,7 +1212,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x14456F0A0;
+        return (TypeInfo*)0x144571360;
     }
 
     bool Is(const char* event) const
@@ -1233,7 +1233,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1445250B0;
+        return (TypeInfo*)0x144527370;
     }
 };
 
@@ -1267,14 +1267,14 @@ public:
     char pad_0BF0[0x288];     // 0x0BF0
     FBBitArray m_unlockArray; // 0x0E58
 
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x14686AC80, TypeObject*, GetCharacter)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1468843B0, TypeObject*, GetVehicle)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x146875A70, bool, IsInVehicle)
-    KB_DECLARE_GAMEMEMBERFUNC(0x140BE2C60, void, LeaveVehicle, (forceLeave, useExitPoint), bool forceLeave, bool useExitPoint)
-    KB_DECLARE_GAMEMEMBERFUNC(0x140BDDFE0, bool, EnterVehicle, (vehicle, seatIndex), void* vehicle, unsigned int seatIndex)
-    KB_DECLARE_GAMEMEMBERFUNC(0x146881270, void*, SetSelectedCustomizationAsset, (asset), DataContainer* asset)
-    KB_DECLARE_GAMEMEMBERFUNC(0x146872DF0, void*, InitUnlockArray, (bitCount), uint32_t bitCount)
-    KB_DECLARE_GAMEMEMBERFUNC(0x146881840, void*, SetUnlocks, (bitArray), FBBitArray* bitArray)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140BDD740, TypeObject*, GetCharacter)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140BEDCF0, TypeObject*, GetVehicle)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140BE4270, bool, IsInVehicle)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BE4660, void, LeaveVehicle, (forceLeave, useExitPoint), bool forceLeave, bool useExitPoint)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BDF9E0, bool, EnterVehicle, (vehicle, seatIndex), void* vehicle, unsigned int seatIndex)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BEB4A0, void*, SetSelectedCustomizationAsset, (asset), DataContainer* asset)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BE37A0, void*, InitUnlockArray, (bitCount), uint32_t bitCount)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BEB730, void*, SetUnlocks, (bitArray), FBBitArray* bitArray)
 };
 
 class PersistenceServerPlayerExtent : public ServerPlayerExtent
@@ -1282,10 +1282,10 @@ class PersistenceServerPlayerExtent : public ServerPlayerExtent
 public:
     KB_DECLARE_SERVERPLAYEREXTENT_MEMBERS();
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x1483F2A60, void, SetScore, (amount), unsigned int amount);
-    KB_DECLARE_GAMEMEMBERFUNC(0x1483F26C0, void, SetKills, (amount), unsigned int amount);
-    KB_DECLARE_GAMEMEMBERFUNC(0x1483F2590, void, SetAssists, (amount), unsigned int amount);
-    KB_DECLARE_GAMEMEMBERFUNC(0x1483F1B10, void, SetDeaths, (amount), unsigned int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1418B61E0, void, SetScore, (amount), unsigned int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1418B5FB0, void, SetKills, (amount), unsigned int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1418B5F40, void, SetAssists, (amount), unsigned int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1418B5B90, void, SetDeaths, (amount), unsigned int amount);
 
     char pad_008[0x40];
     int32_t unk1;
@@ -1306,7 +1306,7 @@ class WSServerPlayerAbilityExtent : public ServerPlayerExtent
 public:
     KB_DECLARE_SERVERPLAYEREXTENT_MEMBERS();
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x14199F370, bool, SetAbility, (abilityId, replacePassive), uint32_t abilityId, bool replacePassive);
+    KB_DECLARE_GAMEMEMBERFUNC(0x14199F5F0, bool, SetAbility, (abilityId, replacePassive), uint32_t abilityId, bool replacePassive);
 
     enum
     {
@@ -1359,11 +1359,11 @@ class ServerPlayerCustomizationExtent : public ServerPlayerExtent
 public:
     KB_DECLARE_SERVERPLAYEREXTENT_MEMBERS();
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x141BCE620, void, SetBattlepoints, (amount), unsigned int amount);
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E4EF60, void, AddBattlepoints, (amount), int amount);
-    KB_DECLARE_GAMEMEMBERFUNC(0x141BCE400, void, SetActiveKit, (gpId, unk0, vurId, skinInfoId), uint32_t gpId, uint32_t unk0,
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BCE8A0, void, SetBattlepoints, (amount), unsigned int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BCCBC0, void, AddBattlepoints, (amount), int amount);
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BCE680, void, SetActiveKit, (gpId, unk0, vurId, skinInfoId), uint32_t gpId, uint32_t unk0,
         uint32_t vurId, uint32_t skinInfoId);
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E52040, void, SetActiveKitStruct, (data), void* data);
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BCE660, void, SetActiveKitStruct, (data), void* data);
 
     char pad_0008[0x113C];
     uint32_t m_battlepoints; // 0x113C
@@ -1397,7 +1397,7 @@ public:
     };
 
     KB_DECLARE_GAMEMEMBERFUNC(
-        0x1416A7840, bool, OnPlayerSelectedWeaponMessage, (message), struct NetworkPlayerSelectedWeaponMessage* message);
+        0x1416A7AF0, bool, OnPlayerSelectedWeaponMessage, (message), struct NetworkPlayerSelectedWeaponMessage* message);
 
     char pad_0008[1928];
     eastl::fixed_vector<PlayerWeapon, WeaponSlot_NumSlots> m_weapons;
@@ -1442,9 +1442,9 @@ public:
         return m_isSpectator;
     }
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x140BE9C10, void, SetTeam, (teamId), int teamId)
-    KB_DECLARE_GAMEMEMBERFUNC(0x14686C3A0, void, SetInputEnabled, (inputAction, enabled), int inputAction, bool enabled)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140BE2260, bool, IsAlive)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BEB610, void, SetTeam, (teamId), int teamId)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140BDF6F0, void, SetInputEnabled, (inputAction, enabled), int inputAction, bool enabled)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140BE3C60, bool, IsAlive)
 
     ServerCharacterEntity* GetCharacterEntity();
     ServerVehicleEntity* GetVehicleEntity();
@@ -1458,7 +1458,7 @@ public:
 
     TypeObject* GetExtent(const char* name)
     {
-        int* v16 = (int*)0x143AB6FA0;
+        int* v16 = (int*)0x143AB8FA0;
         while (v16)
         {
             __int64 v17 = (__int64)this + (unsigned int)*v16;
@@ -1570,11 +1570,11 @@ public:
 class ServerPlayerEvent : public PlayerEventBase
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x140C0CD10, void, init, (player, eventId), const ServerPlayer* player, EventId eventId)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140C0E710, void, init, (player, eventId), const ServerPlayer* player, EventId eventId)
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1444E6210;
+        return (TypeInfo*)0x1444E83A0;
     }
 
     virtual void unk0();
@@ -1598,7 +1598,7 @@ class ServerDamageGiverEvent : public ServerPlayerEvent
 public:
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1444E71B0;
+        return (TypeInfo*)0x1444E9340;
     }
 
     // no vtable or func, its inlined :/
@@ -1619,7 +1619,7 @@ class ServerDoublePlayerEvent : public ServerPlayerEvent
 public:
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1444E6290;
+        return (TypeInfo*)0x1444E8420;
     }
 
     // no vtable or func, its inlined :/
@@ -1742,7 +1742,7 @@ struct StringBuilder
     char* m_begin;
     char* m_end;
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x145456E80, __int64, Ctor, (buffer, size), char* buffer, uint64_t size);
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401E1F90, __int64, Ctor, (buffer, size), char* buffer, uint64_t size);
 };
 
 std::string ToString(Realm realm);
@@ -2083,7 +2083,7 @@ static_assert(sizeof(ComponentContainer) == 0x10);
 class ComponentEntity : public SpatialEntity
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x14116D630, Component*, GetComponentByType, (typeInfo), const TypeInfo* typeInfo)
+    KB_DECLARE_GAMEMEMBERFUNC(0x14116F0F0, Component*, GetComponentByType, (typeInfo), const TypeInfo* typeInfo)
 
     void DebugLogAllComponents();
 
@@ -2110,7 +2110,7 @@ public:
     float m_health;    // 0x0020
     float m_maxHealth; // 0x0024
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E65FF0, void, SetHealth, (health), float health)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BE14F0, void, SetHealth, (health), float health)
 
     float GetHealth()
     {
@@ -2123,7 +2123,7 @@ class NetStateContainer
 {
 private:
     typedef void(__fastcall* stateChangedFunc_t)(void* gameContext, uint16_t flags);
-    inline static const stateChangedFunc_t IServerNetworkable_stateChanged = reinterpret_cast<stateChangedFunc_t>(0x146C500C0);
+    inline static const stateChangedFunc_t IServerNetworkable_stateChanged = reinterpret_cast<stateChangedFunc_t>(0x140D71080);
 
     uint32_t m_stateFlags; // 0x00
     uint32_t unk04;        // 0x04
@@ -2169,12 +2169,12 @@ public:
     float m_regenDelay;          // 0x0678
     char pad_067C[372];          // 0x067C
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E6F1D0, void, SetIsImmortal, (isImmortal), bool isImmortal)
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E6ED80, void, SetIsFakeImmortal, (isFakeImmortal), bool isFakeImmortal)
-    KB_DECLARE_GAMEMEMBERFUNC(0x148E6EC30, void, SetExplosionDamageModifier, (modifier), float modifier)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BEBF70, void, SetIsImmortal, (isImmortal), bool isImmortal)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BEBF40, void, SetIsFakeImmortal, (isFakeImmortal), bool isFakeImmortal)
+    KB_DECLARE_GAMEMEMBERFUNC(0x141BEBF30, void, SetExplosionDamageModifier, (modifier), float modifier)
 
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x148E66FC0, bool, isDead)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x148E669F0, bool, isAlive)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x141BE1960, bool, isDead)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x141BE1940, bool, isAlive)
 
     void SetStateChanged(int index);
     void SetMaxHealth(float value);
@@ -2222,11 +2222,11 @@ public:
         return *reinterpret_cast<ServerPlayer**>(reinterpret_cast<intptr_t>(this) + 0x2B8);
     }
 
-    KB_DECLARE_GAMEMEMBERFUNC(0x140C25490, void*, Teleport, (transform, a3), const LinearTransform& transform, bool a3)
-    KB_DECLARE_GAMEMEMBERFUNC(0x147ECBEC0, void, SetInvisible, (forceInvisible), bool forceInvisible)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1416BD470, void, SetMoveSpeedMultiplier, (multiplier), float multiplier)
-    KB_DECLARE_GAMEMEMBERFUNC(0x140C23950, void, DisableCollision, (unk0, unk1), int unk0, int unk1)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x147ECA8E0, ServerSoldierWeapon*, GetCurrentWeapon)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140C26E90, void*, Teleport, (transform, a3), const LinearTransform& transform, bool a3)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1416B1B50, void, SetInvisible, (forceInvisible), bool forceInvisible)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1416BD720, void, SetMoveSpeedMultiplier, (multiplier), float multiplier)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140C25350, void, DisableCollision, (unk0, unk1), int unk0, int unk1)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1416AFDE0, ServerSoldierWeapon*, GetCurrentWeapon)
 
     void Teleport(const LinearTransform& trans)
     {
@@ -2246,7 +2246,7 @@ public:
 class ServerPersistenceUnlockInfo
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1418B6670, uint32_t, GetUnlockBitCount)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1418B6920, uint32_t, GetUnlockBitCount)
 };
 
 class ServerPersistenceManager
@@ -2257,7 +2257,7 @@ public:
 
     static ServerPersistenceManager* Get()
     {
-        return *reinterpret_cast<ServerPersistenceManager**>(0x1440A6C70);
+        return *reinterpret_cast<ServerPersistenceManager**>(0x1440A8E68);
     }
 };
 

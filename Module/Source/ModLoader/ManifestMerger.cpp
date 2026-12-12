@@ -40,7 +40,7 @@ struct NativeLayoutManifest
     int32_t fileCount;
     int32_t bundleCount;
     int32_t chunksCount;
-    LayoutManifest::FileInfo fileInfo[1097786];
+    LayoutManifest::FileInfo fileInfo[1135958];
     NativeBundleInfo bundleInfo[4777];
     NativeChunkInfo chunkInfo[180913];
 };
@@ -380,8 +380,8 @@ ManifestMerger::ManifestMerger()
 
     // clang-format off
     HookTemplate hookOffsets[] = {
-        { HOOK_OFFSET(0x1454DB6D0), ProcessManifestHk },
-        { HOOK_OFFSET(0x1402491B0), LoadCatEntriesHk }
+        { HOOK_OFFSET(0x1402492E0), ProcessManifestHk },
+        { HOOK_OFFSET(0x140249630), LoadCatEntriesHk }
     };
     // clang-format on
 

@@ -13,8 +13,8 @@
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x14546EB60, uint32_t, BitStream_read, void* stream, uint32_t bitCount);
-TL_DECLARE_FUNC(0x145477800, void, BitStream_write, void* stream, uint32_t value, uint32_t bitCount);
+TL_DECLARE_FUNC(0x1401EF7D0, uint32_t, BitStream_read, void* stream, uint32_t bitCount);
+TL_DECLARE_FUNC(0x1401F2170, void, BitStream_write, void* stream, uint32_t value, uint32_t bitCount);
 
 uint32_t GetRequiredBits(uint32_t value);
 uint32_t GetRequiredBits(uint64_t value);
@@ -36,12 +36,12 @@ public:
 class BitStreamRead
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x145462FC0, bool, ReadBool)
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1454721C0, float, ReadFloat)
-    KB_DECLARE_GAMEMEMBERFUNC(0x14546EE50, uint32_t, ReadUnsigned, (bitCount), uint32_t bitCount)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1454740F0, uint64_t, ReadUnsigned64, (bitCount), uint32_t bitCount)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1454722A0, uint32_t, ReadUnsignedLimit, (lowerBound, upperBound), int32_t lowerBound, int32_t upperBound)
-    KB_DECLARE_GAMEMEMBERFUNC(0x145472420, void, ReadOctets, (data, size), void* data, uint32_t size)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EAFD0, bool, ReadBool)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401EFF10, float, ReadFloat)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401EF860, uint32_t, ReadUnsigned, (bitCount), uint32_t bitCount)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F10C0, uint64_t, ReadUnsigned64, (bitCount), uint32_t bitCount)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401EFFC0, uint32_t, ReadUnsignedLimit, (lowerBound, upperBound), int32_t lowerBound, int32_t upperBound)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F0010, void, ReadOctets, (data, size), void* data, uint32_t size)
 
     template<uint32_t Capacity>
     eastl::string ReadString()
@@ -94,13 +94,13 @@ public:
 class BitStreamWrite
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC(0x145477BC0, bool, WriteBool, (value), bool value)
-    KB_DECLARE_GAMEMEMBERFUNC(0x145478740, void, WriteFloat, (value), float value)
-    KB_DECLARE_GAMEMEMBERFUNC(0x145478D90, void, WriteUnsigned, (value, bits), uint32_t value, uint32_t bits)
-    KB_DECLARE_GAMEMEMBERFUNC(0x14547ADC0, void, WriteUnsigned64, (value, bits), uint64_t value, uint32_t bits)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F2260, bool, WriteBool, (value), bool value)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F2860, void, WriteFloat, (value), float value)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F2910, void, WriteUnsigned, (value, bits), uint32_t value, uint32_t bits)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F36B0, void, WriteUnsigned64, (value, bits), uint64_t value, uint32_t bits)
     KB_DECLARE_GAMEMEMBERFUNC(
-        0x145478E50, void, WriteUnsignedLimit, (value, lowerBound, upperBound), uint32_t value, uint32_t lowerBound, uint32_t upperBound)
-    KB_DECLARE_GAMEMEMBERFUNC(0x145479360, void, WriteOctets, (data, size), void* data, uint32_t size)
+        0x1401F2920, void, WriteUnsignedLimit, (value, lowerBound, upperBound), uint32_t value, uint32_t lowerBound, uint32_t upperBound)
+    KB_DECLARE_GAMEMEMBERFUNC(0x1401F2970, void, WriteOctets, (data, size), void* data, uint32_t size)
 
     template<uint32_t Capacity>
     void WriteString(const eastl::string& str)

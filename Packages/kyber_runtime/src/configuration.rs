@@ -1,9 +1,8 @@
 //! Edit quoted KeyValues without discarding user options or comments.
 use anyhow::{bail, ensure, Context, Result};
-use sha1::{Digest, Sha1};
 use std::{
     fs,
-    io::{Read, Write},
+    io::Write,
     ops::Range,
     path::Path,
 };
@@ -144,14 +143,6 @@ impl Configuration {
         })
     }
 
-    fn value(&self, section: &str, key: &str) -> Result<Option<&str>> {
-        match locate(&self.root, &[section, key])? {
-            Some(Value::Text(value, _)) => Ok(Some(value)),
-            Some(_) => bail!("Expected a value for {section}/{key}"),
-            None => Ok(None),
-        }
-    }
-
     fn newline(&self) -> &str {
         if self.source.contains("\r\n") { "\r\n" } else { "\n" }
     }
@@ -227,20 +218,6 @@ impl Configuration {
     }
 }
 
-fn sha1_file(path: &Path) -> Result<String> {
-    let mut file = fs::File::open(path).with_context(|| format!("Could not read {} to calculate its SHA-1", path.display()))?;
-    let mut hash = Sha1::new();
-    let mut buffer = [0; 65536];
-    loop {
-        let count = file.read(&mut buffer)?;
-        if count == 0 {
-            break;
-        }
-        hash.update(&buffer[..count]);
-    }
-    Ok(format!("{:x}", hash.finalize()))
-}
-
 fn persist_configuration(directory: &Path, target: &Path, label: &str, config: Configuration) -> Result<()> {
     if !config.has_changes() {
         return Ok(());
@@ -257,7 +234,6 @@ fn persist_configuration(directory: &Path, target: &Path, label: &str, config: C
 pub(crate) fn prepare(
     path: &Path,
     module: &Path,
-    token: &str,
     profile: &super::LocalProfile,
 ) -> Result<()> {
     let directory = path.parent().context("Game executable has no directory")?;
@@ -266,7 +242,6 @@ pub(crate) fn prepare(
     ensure!(!profile.name.is_empty() && profile.name.chars().count() <= 16 &&
         !profile.name.chars().any(|c| c == '"' || c == '\\' || c.is_control()),
         "Choose a nickname with 1 to 16 characters, without quotes, backslashes or control characters.");
-    ensure!(!token.chars().any(char::is_control), "Invalid local activation token");
     let user_id = profile.id.parse::<u64>().context("The local player ID is invalid")?;
     let persona_id = ((user_id & 0x3fffffff) | 0x40000000).to_string();
     let module_path = module.to_string_lossy().replace('\\', "/");
@@ -277,20 +252,11 @@ pub(crate) fn prepare(
         Err(error) => return Err(error).context("Could not read anadius.cfg"),
     };
     let mut config = Configuration::read(text)?;
-    let dll = config.value("Game", "DenuvoDllName")?
-        .filter(|name| !name.is_empty()).unwrap_or("dbdata.dll").to_owned();
-    ensure!(!dll.contains(['/', '\\', ':']) && dll != "." && dll != "..", "DenuvoDllName must be a filename beside the game executable");
-    let exe_hash = sha1_file(path)?;
-    let dll_hash = sha1_file(&directory.join(&dll))?;
     use Update::{Always, Missing};
     config.update_section("Game", &[
         ("Name", "STAR WARS Battlefront II".into(), Missing),
         ("ContentId", super::CONTENT_ID.into(), Missing),
         ("Language", "en_US".into(), Missing),
-        ("DenuvoDllName", dll, Missing),
-        ("DenuvoExeHash", exe_hash, Always),
-        ("DenuvoDllHash", dll_hash, Always),
-        ("DenuvoToken", token.to_owned(), Always),
     ])?;
     config.update_section("User", &[
         ("Username", profile.name.clone(), Always),
@@ -324,15 +290,12 @@ mod tests {
     fn creates_and_refreshes_one_configuration() {
         let directory = tempfile::tempdir().unwrap();
         let exe = directory.path().join("starwarsbattlefrontii.exe");
-        let dll = directory.path().join("dbdata.dll");
         let module = directory.path().join("Kyber.dll");
-        for file in [&exe, &dll, &module, &directory.path().join("anadius64.dll")] { fs::write(file, "abc").unwrap(); }
+        for file in [&exe, &module, &directory.path().join("anadius64.dll")] { fs::write(file, "abc").unwrap(); }
         let profile = super::super::LocalProfile { id: "4503599627370497".into(), name: "Player Two".into() };
-        prepare(&exe, &module, "test-token", &profile).unwrap();
+        prepare(&exe, &module, &profile).unwrap();
         let config = directory.path().join("anadius.cfg");
         let first = fs::read_to_string(&config).unwrap();
-        assert_eq!(value(&first, "Game", "DenuvoExeHash"), "a9993e364706816aba3e25717850c26c9cd0d89d");
-        assert_eq!(value(&first, "Game", "DenuvoDllHash"), value(&first, "Game", "DenuvoExeHash"));
         assert_eq!(value(&first, "User", "Username"), "Player Two");
         assert_eq!(value(&first, "User", "PersonaId"), "1073741825");
         assert_eq!(value(&first, "Game", "ContentId"), super::super::CONTENT_ID);
@@ -340,21 +303,19 @@ mod tests {
         let custom = first.replace("\"en_US\"", "\"pt_BR\"");
         let commented = format!("\u{feff}// keep this comment\r\n{}", custom.replace('\n', "\r\n"));
         fs::write(&config, commented).unwrap();
-        fs::write(&exe, "changed executable").unwrap();
-        prepare(&exe, &module, "new-test-token", &profile).unwrap();
+        let renamed = super::super::LocalProfile { id: "4503599627370498".into(), name: "Player Three".into() };
+        prepare(&exe, &module, &renamed).unwrap();
         let second = fs::read_to_string(&config).unwrap();
         assert!(second.starts_with("\u{feff}// keep this comment\r\n"));
         assert_eq!(value(&second, "Game", "Language"), "pt_BR");
-        assert_eq!(value(&second, "Game", "DenuvoExeHash"), sha1_file(&exe).unwrap());
-        assert_eq!(value(&second, "Game", "DenuvoToken"), "new-test-token");
-        // Reject an invalid name without changing configuration or leaking activation.
+        assert_eq!(value(&second, "User", "Username"), "Player Three");
+        // Reject an invalid name without changing configuration.
         let bad = super::super::LocalProfile { id: profile.id.clone(), name: "bad\"name".into() };
-        let error = prepare(&exe, &module, "private-test-token", &bad).unwrap_err().to_string();
-        assert!(!error.contains("private-test-token"));
+        assert!(prepare(&exe, &module, &bad).is_err());
         assert_eq!(second, fs::read_to_string(&config).unwrap());
         // Malformed files are never silently overwritten.
         fs::write(&config, "\"Config2\" { \"Game\" { ").unwrap();
-        assert!(prepare(&exe, &module, "test-token", &profile).is_err());
+        assert!(prepare(&exe, &module, &profile).is_err());
         assert_eq!(fs::read_to_string(config).unwrap(), "\"Config2\" { \"Game\" { ");
     }
 

@@ -29,10 +29,10 @@ void Mode3EntityBusFireEventHk(EntityBus* inst, const DataContainer* data, const
 // https://stackoverflow.com/a/13842612
 #define SINGLE_ARG(...) __VA_ARGS__
 
-TL_DECLARE_FUNC(0x145478280, void*, AllocatingBuffer_writeEx, void* inst, const void* source, uint64_t size);
-TL_DECLARE_FUNC(0x1401B4EB0, void, ConsoleRegistry_registerConsoleMethods, const char* groupName, ConsoleMethod* methods, int count);
-TL_DECLARE_FUNC(0x1453ECF10, SINGLE_ARG(eastl::fixed_vector<InstanceMethod, 128>&), ConsoleRegistry_getInstanceMethods);
-TL_DECLARE_FUNC(0x14BEC6FE0, void*, NetworkSettingsMessage_ctor, void* inst);
+TL_DECLARE_FUNC(0x1401F25F0, void*, AllocatingBuffer_writeEx, void* inst, const void* source, uint64_t size);
+TL_DECLARE_FUNC(0x1401B4FF0, void, ConsoleRegistry_registerConsoleMethods, const char* groupName, ConsoleMethod* methods, int count);
+TL_DECLARE_FUNC(0x1401B84B0, SINGLE_ARG(eastl::fixed_vector<InstanceMethod, 128>&), ConsoleRegistry_getInstanceMethods);
+TL_DECLARE_FUNC(0x142A05D00, void*, NetworkSettingsMessage_ctor, void* inst);
 
 void ConsoleContext::pushOutput(const std::string& out)
 {
@@ -626,18 +626,18 @@ void RegisterConsoleCommand(StaticConsoleMethodPtr_t func, const char* name, con
 Console::Console()
 {
     KYBER_LOG(Info, "[Console] Initializing Console Commands");
-    HookManager::CreateHook(HOOK_OFFSET(0x1474DA700), EntityFactoryInternalCreateEntityHk);
-    //HookManager::CreateHook(HOOK_OFFSET(0x1473295D0), OnCreateHelperHk);
-    //HookManager::CreateHook(HOOK_OFFSET(0x140196CF0), SendStatProgressMessageCtorHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1401A8980), ConsoleRegistryExecuteConsoleCommandHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x14114C290), Mode3EntityBusFireEventHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x14117FF30), EntityFactoryInternalCreateEntityHk);
+    //HookManager::CreateHook(HOOK_OFFSET(0x14114FBA0), OnCreateHelperHk);
+    //HookManager::CreateHook(HOOK_OFFSET(0x140196E30), SendStatProgressMessageCtorHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401A8AC0), ConsoleRegistryExecuteConsoleCommandHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x14114DD50), Mode3EntityBusFireEventHk);
     Hook::ApplyQueuedActions();
 
     // MemoryUtils::Nop(HOOK_OFFSET(0x14543CFB2), 4);
 
     BYTE ptch[] = { 0xEB };
-    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0D03), (void*)ptch, sizeof(ptch));
-    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0D5B), (void*)ptch, sizeof(ptch));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0E43), (void*)ptch, sizeof(ptch));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0E9B), (void*)ptch, sizeof(ptch));
 
     RegisterConsoleCommand(&RestartCommand, "Restart");
     RegisterConsoleCommand(&LoadLevelCommand, "LoadLevel", "<level> <mode>");

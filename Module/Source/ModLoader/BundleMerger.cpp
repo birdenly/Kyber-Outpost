@@ -470,7 +470,7 @@ BundleMerger::BundleMerger()
 
     // clang-format off
     HookTemplate hookOffsets[] = {
-        { HOOK_OFFSET(0x1454B2C60), BundleManifestLoadHk }
+        { HOOK_OFFSET(0x14021E810), BundleManifestLoadHk }
     };
     // clang-format on
 

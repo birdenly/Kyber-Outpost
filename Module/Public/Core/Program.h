@@ -19,15 +19,15 @@
 #include <Windows.h>
 #include <condition_variable>
 
-#define OFFSET_GLOBAL_CLIENT 0x143DCB9D0
-#define OFFSET_GLOBAL_SETTINGS_MANAGER 0x143D11950
+#define OFFSET_GLOBAL_CLIENT 0x143DCD9D0
+#define OFFSET_GLOBAL_SETTINGS_MANAGER 0x143D13950
 
 namespace Kyber
 {
 extern void* s_mainLoop;
 
-TL_DECLARE_FUNC(0x1401F7BD0, DataContainer*, SettingsManager_getSettingsById, void* inst, const char* identifier);
-TL_DECLARE_FUNC(0x1401F7C70, DataContainer*, SettingsManager_getSettingsByTypeInfo, void* inst, class TypeInfo* typeInfo);
+TL_DECLARE_FUNC(0x1401F7D10, DataContainer*, SettingsManager_getSettingsById, void* inst, const char* identifier);
+TL_DECLARE_FUNC(0x1401F7DB0, DataContainer*, SettingsManager_getSettingsByTypeInfo, void* inst, class TypeInfo* typeInfo);
 
 const char* GetHostIdHk(__int64 inst);
 void MessageManagerDispatchMessageHk(void* pMessageManagerImpl, Message* pMessage);

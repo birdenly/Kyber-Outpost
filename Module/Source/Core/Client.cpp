@@ -340,16 +340,16 @@ void Client::InitializeHooks()
 {
     // clang-format off
     HookTemplate hookOffsets[] = {
-        { HOOK_OFFSET(0x140A8C7A0), ClientStateChangeHk },
-        { HOOK_OFFSET(0x140CB7800), ClientConnectionOnDisconnectedHk },
-        { HOOK_OFFSET(0x140CBA480), ClientConnectionSendMessageHk },
-        { HOOK_OFFSET(0x140A874C0), ClientCtorHk },
-        { HOOK_OFFSET(0x1465D9FA0), ClientUpdatePassPreFrameHk },
-        { HOOK_OFFSET(0x1465D9C30), ClientUpdatePassPostFrameHk },
-        { HOOK_OFFSET(0x1418D92B0), ClientAuthHk },
-        { HOOK_OFFSET(0x140A8DE80), ClientInitNetworkHk },
-        { HOOK_OFFSET(0x140CB3990), ClientConnectToAddressHk },
-        { HOOK_OFFSET(0x140CB3640), OnlineManagerConnectHk },
+        { HOOK_OFFSET(0x140A8E010), ClientStateChangeHk },
+        { HOOK_OFFSET(0x140CB92C0), ClientConnectionOnDisconnectedHk },
+        { HOOK_OFFSET(0x140CBBF40), ClientConnectionSendMessageHk },
+        { HOOK_OFFSET(0x140A88D30), ClientCtorHk },
+        { HOOK_OFFSET(0x140A95EE0), ClientUpdatePassPreFrameHk },
+        { HOOK_OFFSET(0x140A95CA0), ClientUpdatePassPostFrameHk },
+        { HOOK_OFFSET(0x1418D9590), ClientAuthHk },
+        { HOOK_OFFSET(0x140A8F6F0), ClientInitNetworkHk },
+        { HOOK_OFFSET(0x140CB5450), ClientConnectToAddressHk },
+        { HOOK_OFFSET(0x140CB5100), OnlineManagerConnectHk },
     };
     // clang-format on
 

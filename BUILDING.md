@@ -70,8 +70,8 @@ Distribute the complete `Release` folder, including `data`, with the executable.
 For a portable game installation, merge its contents into the game folder,
 preserving the game's existing files. The launcher detects
 `starwarsbattlefrontii.exe` beside itself before checking the Windows registry.
-The launcher uses the offline emulator. Game preparation and a valid local Denuvo activation are
-prerequisites, as described in [README.md](README.md).
+The launcher uses the offline emulator. Game preparation on the updated no-Denuvo game build is a
+prerequisite, as described in [README.md](README.md).
 
 Game launch currently supports Windows only.
 

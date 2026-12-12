@@ -15,10 +15,10 @@ namespace Kyber
 
 extern void ServerPlayerSetUnlock(ServerPlayer* player, const Guid& guid, bool value);
 
-TL_DECLARE_FUNC(0x14686B6F0, ServerPlayer*, ServerPlayerManager_createPlayer, void* inst, uint8_t connectionId, const eastl::string& name,
+TL_DECLARE_FUNC(0x140BDE1E0, ServerPlayer*, ServerPlayerManager_createPlayer, void* inst, uint8_t connectionId, const eastl::string& name,
     LocalPlayerId localPlayerId, uint32_t playerId, bool isSpectator, bool a7);
-TL_DECLARE_FUNC(0x14064F700, Asset*, getWsPlayerAbilityAsset, uint32_t abilityId);
-TL_DECLARE_FUNC(0x14189EFD0, void*, sendPlayerSyncedGameSettings, void* unused, void* serverConnection);
+TL_DECLARE_FUNC(0x140650F70, Asset*, getWsPlayerAbilityAsset, uint32_t abilityId);
+TL_DECLARE_FUNC(0x14189F280, void*, sendPlayerSyncedGameSettings, void* unused, void* serverConnection);
 
 template<>
 void LuaUtils::Push<ServerPlayer*>(lua_State* L, ServerPlayer* value)
@@ -969,7 +969,7 @@ Asset* GetWSPlayerAbilityFromCustomizationAssetHk(ServerPlayer* player, uint32_t
 
 void LuaPlayerManager::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x1489639E0), GetWSPlayerAbilityFromCustomizationAssetHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x141A99AB0), GetWSPlayerAbilityFromCustomizationAssetHk);
 }
 
 KB_REGISTER_LUA_CONTENT_MANAGER(LuaPlayerManager);

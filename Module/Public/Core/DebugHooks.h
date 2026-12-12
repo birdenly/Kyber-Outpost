@@ -41,12 +41,12 @@ public:
     inline static constexpr Color32 BLACK = Color32(0x00, 0x00, 0x00);
 };
 
-TL_DECLARE_FUNC(0x1454863E0, void*, DebugRenderer_current);
-TL_DECLARE_FUNC(0x1401FA020, void*, DebugRenderer2_current);
-TL_DECLARE_FUNC(0x1414DE6D0, void, DebugRenderer_drawTextReal, void* inst, int x, int y, const char* text, Color32 color, float scale,
+TL_DECLARE_FUNC(0x1401FC640, void*, DebugRenderer_current);
+TL_DECLARE_FUNC(0x1401FA160, void*, DebugRenderer2_current);
+TL_DECLARE_FUNC(0x1414DE980, void, DebugRenderer_drawTextReal, void* inst, int x, int y, const char* text, Color32 color, float scale,
     int alignment, int rotationRad, Color32 mask);
-TL_DECLARE_FUNC(0x145486E10, void, DebugRenderer_drawRect2d, void* inst, Vec2& minPos, Vec2& maxPos, Color32 color);
-TL_DECLARE_FUNC(0x147C3D450, unsigned __int64, DebugRenderer_build3DText, __int64 inst, const char* text, __m128* position, float scale,
+TL_DECLARE_FUNC(0x1401FC9D0, void, DebugRenderer_drawRect2d, void* inst, Vec2& minPos, Vec2& maxPos, Color32 color);
+TL_DECLARE_FUNC(0x1414DA9E0, unsigned __int64, DebugRenderer_build3DText, __int64 inst, const char* text, __m128* position, float scale,
     float color, __m128* a6, unsigned int alignment);
 
 inline void DebugRenderer_drawText(int x, int y, Color32 color, const std::string& text, float scale = 1.0f, int alignment = 0)

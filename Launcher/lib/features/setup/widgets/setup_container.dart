@@ -398,7 +398,7 @@ class _SetupContainerState extends State<SetupContainer> {
                                     ),
                                     const TextSpan(
                                       text:
-                                          '\n\nThe game must already have a valid activation from its official store. Outpost reuses that local activation for offline play.\n\n',
+                                          '\n\nEnsure STAR WARS Battlefront II is updated to the latest no-Denuvo build and prepared with setup_outpost.bat.\n\n',
                                     ),
                                     TextSpan(
                                       text: 'VIEW SOURCE CODE - OUTPOST',
