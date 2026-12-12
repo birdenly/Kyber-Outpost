@@ -30,15 +30,15 @@ public:
     }
 };
 
-#define FB_STATIC_ARENA (reinterpret_cast<MemoryArena*>(0x143CF74E0))
-#define FB_GLOBAL_ARENA (reinterpret_cast<MemoryArena*>(0x143CF74C0))
-#define FB_CLIENT_ARENA (reinterpret_cast<MemoryArena*>(0x143CF89E0))
-#define FB_SERVER_ARENA (reinterpret_cast<MemoryArena*>(0x143CFA7C0))
-#define FB_FIXUP_ARENA (reinterpret_cast<MemoryArena*>(0x143D23E80))
+#define FB_STATIC_ARENA (reinterpret_cast<MemoryArena*>(0x143CF94E0))
+#define FB_GLOBAL_ARENA (reinterpret_cast<MemoryArena*>(0x143CF94C0))
+#define FB_CLIENT_ARENA (reinterpret_cast<MemoryArena*>(0x143CFA9E0))
+#define FB_SERVER_ARENA (reinterpret_cast<MemoryArena*>(0x143CFC7C0))
+#define FB_FIXUP_ARENA (reinterpret_cast<MemoryArena*>(0x143D25E80))
 
 void InitializeEASTL();
 
-TL_DECLARE_FUNC(0x1401C7F90, MemoryArena*, ArenaMap_findArenaForObjectInternal, void* object, bool retGlobalOnFail);
+TL_DECLARE_FUNC(0x1401C80D0, MemoryArena*, ArenaMap_findArenaForObjectInternal, void* object, bool retGlobalOnFail);
 class ArenaMap
 {
 public:

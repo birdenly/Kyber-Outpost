@@ -32,33 +32,33 @@
 #include <memory>
 #include <mutex>
 
-#define OFFSET_GET_SETTINGS_OBJECT HOOK_OFFSET(0x1401F7BD0)
-#define OFFSET_ENVIRONMENT_GET_HOST_ID HOOK_OFFSET(0x1454D5900)
-#define OFFSET_ENVIRONMENT_GET_HOST_IDENTIFIER HOOK_OFFSET(0x1454D59E0)
-#define OFFSET_MESSAGEMANAGER_QUEUE_MESSAGE HOOK_OFFSET(0x1401F8950)
-#define OFFSET_MESSAGEMANAGER_DISPATCH_MESSAGE HOOK_OFFSET(0x1401F6CA0)
-#define OFFSET_STREAMMANAGERMOVECLIENT_TRANSMIT HOOK_OFFSET(0x140D538E0)
-#define OFFSET_STREAMMANAGERMOVESERVER_RECEIVE HOOK_OFFSET(0x140D51E40)
-#define OFFSET_STREAMMANAGERCHAT_TRANSMIT HOOK_OFFSET(0x1419411C0)
-#define OFFSET_ENTRYINPUTSTATENETWORKMOVE_MOVEREAD HOOK_OFFSET(0x146A42250)
-#define OFFSET_ENTRYINPUTSTATENETWORKMOVE_MOVEWRITE HOOK_OFFSET(0x146A43020)
-#define OFFSET_ORIGINSDK_INITIALIZE HOOK_OFFSET(0x14138D070)
-#define OFFSET_MEMORYARENA_ALLOC HOOK_OFFSET(0x14541CD00)
-#define OFFSET_MEMORYARENA_LOG HOOK_OFFSET(0x14019AAA0)
-#define OFFSET_READOBFUSCATED HOOK_OFFSET(0x1454DC150)
-#define OFFSET_GETLOCALIZEDSTRING HOOK_OFFSET(0x147792030)
-#define OFFSET_FILESUPERBUNDLEMANAGER_UPDATECONFIG HOOK_OFFSET(0x14024CA10)
-#define OFFSET_KICK_DISCONNECTED_PLAYERS HOOK_OFFSET(0x140D5F330)
-#define OFFSET_MAINLOOP_INIT HOOK_OFFSET(0x140186B90)
-#define OFFSET_MAINLOOP_INITDATAPLATFORM HOOK_OFFSET(0x145315E30)
-#define OFFSET_GAMESIMULATION_INIT HOOK_OFFSET(0x145315930)
-#define OFFSET_GAMESIMULATION_SPAWNSERVER HOOK_OFFSET(0x14018EE70)
+#define OFFSET_GET_SETTINGS_OBJECT HOOK_OFFSET(0x1401F7D10)
+#define OFFSET_ENVIRONMENT_GET_HOST_ID HOOK_OFFSET(0x140240240)
+#define OFFSET_ENVIRONMENT_GET_HOST_IDENTIFIER HOOK_OFFSET(0x1402402B0)
+#define OFFSET_MESSAGEMANAGER_QUEUE_MESSAGE HOOK_OFFSET(0x1401F8A90)
+#define OFFSET_MESSAGEMANAGER_DISPATCH_MESSAGE HOOK_OFFSET(0x1401F6DE0)
+#define OFFSET_STREAMMANAGERMOVECLIENT_TRANSMIT HOOK_OFFSET(0x140D553A0)
+#define OFFSET_STREAMMANAGERMOVESERVER_RECEIVE HOOK_OFFSET(0x140D53900)
+#define OFFSET_STREAMMANAGERCHAT_TRANSMIT HOOK_OFFSET(0x141941420)
+#define OFFSET_ENTRYINPUTSTATENETWORKMOVE_MOVEREAD HOOK_OFFSET(0x140CEB540)
+#define OFFSET_ENTRYINPUTSTATENETWORKMOVE_MOVEWRITE HOOK_OFFSET(0x140CEBDA0)
+#define OFFSET_ORIGINSDK_INITIALIZE HOOK_OFFSET(0x14138D320)
+#define OFFSET_MEMORYARENA_ALLOC HOOK_OFFSET(0x1401C7460)
+#define OFFSET_MEMORYARENA_LOG HOOK_OFFSET(0x14019ABE0)
+#define OFFSET_READOBFUSCATED HOOK_OFFSET(0x14024B610)
+#define OFFSET_GETLOCALIZEDSTRING HOOK_OFFSET(0x1412202A0)
+#define OFFSET_FILESUPERBUNDLEMANAGER_UPDATECONFIG HOOK_OFFSET(0x14024CE90)
+#define OFFSET_KICK_DISCONNECTED_PLAYERS HOOK_OFFSET(0x140D60DF0)
+#define OFFSET_MAINLOOP_INIT HOOK_OFFSET(0x140186CD0)
+#define OFFSET_MAINLOOP_INITDATAPLATFORM HOOK_OFFSET(0x1401879C0)
+#define OFFSET_GAMESIMULATION_INIT HOOK_OFFSET(0x140186300)
+#define OFFSET_GAMESIMULATION_SPAWNSERVER HOOK_OFFSET(0x14018EFB0)
 
 using namespace fastdelegate;
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x14131AB20, void*, DirtySockSocketManager_ctor, void* inst, MemoryArena* arena, uint32_t maxPacketSize);
+TL_DECLARE_FUNC(0x14131ADD0, void*, DirtySockSocketManager_ctor, void* inst, MemoryArena* arena, uint32_t maxPacketSize);
 
 Program* g_program;
 
@@ -129,7 +129,7 @@ void MainInitHk()
 
 void Program::InitializationThread()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x1401898A0), MainInitHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401899E0), MainInitHk);
     Hook::ApplyQueuedActions();
 
     InitializeEASTL();
@@ -320,7 +320,7 @@ __int64 OriginSDKInitializeHk(void* inst, int a2, uint16_t lsxPort, void* a4, vo
     return trampoline(inst, a2, lsxPort, a4, a5);
 }
 
-TL_DECLARE_FUNC(0x146C5EF40, __int64, __unkServerGhosts, __int64*);
+TL_DECLARE_FUNC(0x140D7C6C0, __int64, __unkServerGhosts, __int64*);
 // Server Message Manager
 void MessageManagerDispatchMessageHk(void* inst, Message* message)
 {
@@ -527,10 +527,10 @@ void MainLoopInitDataPlatform()
     static const auto trampoline = HookManager::Call(MainLoopInitDataPlatform);
     trampoline();
 
-    /*const char** dataPlatformPathName = (const char**)0x143AF6010;
+    /*const char** dataPlatformPathName = (const char**)0x143AF8010;
     *dataPlatformPathName = "DedicatedServer";
 
-    const char** dataPlatformPathNameLower = (const char**)0x143AF6018;
+    const char** dataPlatformPathNameLower = (const char**)0x143AF8018;
     *dataPlatformPathNameLower = "dedicatedserver";*/
 }
 
@@ -607,7 +607,7 @@ public:
     uint32_t m_looping;       // 0x0108
 };
 
-#define GAME_CLOCK_NAME **reinterpret_cast<const char***>(0x143AEBA18)
+#define GAME_CLOCK_NAME **reinterpret_cast<const char***>(0x143AEDA18)
 
 void GameSimulationInitHk(GameSimulation* inst, void* createInfo)
 {
@@ -707,7 +707,7 @@ __int64 TeamInfoIsFriendlyHk(int teamA, int teamB)
 
 // Temporary code to fix BF+ crash that can't be determined
 
-// 0x14861BF20
+// 0x140D61780
 // check stuff dereferenced and just safety exit if anything is wrong
 // this will probably cause issues with networking or sync or whatever but
 // until bf+ can fix the bug we kinda have to live with it
@@ -762,7 +762,7 @@ __int64 TempAbilityGetWeaponCustomizationHk(void* inst, Asset* asset, void* comp
 
 void FixInvalidCrash(void** table)
 {
-    void* patchValue = reinterpret_cast<void*>(0x1401840C0);
+    void* patchValue = reinterpret_cast<void*>(0x140184200);
     for (; table[1]; table += 2)
     {
         char* str = reinterpret_cast<char*>(table[0]);
@@ -775,7 +775,7 @@ void FixInvalidCrash(void** table)
 
 void Program::InitializeGameHooks()
 {
-    static void* LuaDummy = HOOK_OFFSET(0x1401840C0);
+    static void* LuaDummy = HOOK_OFFSET(0x140184200);
 
     // clang-format off
     HookTemplate hookOffsets[] = {
@@ -791,19 +791,19 @@ void Program::InitializeGameHooks()
         { OFFSET_GETLOCALIZEDSTRING, GetLocalizedStringInternalHk },
         { OFFSET_FILESUPERBUNDLEMANAGER_UPDATECONFIG, FileSuperBundleManagerUpdateConfigHk },
         { OFFSET_MEMORYARENA_LOG, MemoryArenaLog },
-        { HOOK_OFFSET(0x146A4BA30), TeamInfoIsFriendlyHk },
-        //{ HOOK_OFFSET(0x1483EB2B0), PersistenceAssetCheck },
-        { HOOK_OFFSET(0x14861BF20), TempAbilityGetWeaponCustomizationHk },
+        { HOOK_OFFSET(0x140CF1610), TeamInfoIsFriendlyHk },
+        //{ HOOK_OFFSET(0x1418AE900), PersistenceAssetCheck },
+        { HOOK_OFFSET(0x140D61780), TempAbilityGetWeaponCustomizationHk },
 
         // Dummy out unsafe built-in lua functions
-        { HOOK_OFFSET(0x1477C4B00), LuaDummy }, // package.loadlib()
-        { HOOK_OFFSET(0x1477B22F0), LuaDummy }, // dofile()
-        { HOOK_OFFSET(0x1477B2140), LuaDummy }, // loadfile()
-        { HOOK_OFFSET(0x1477B14D0), LuaDummy }, // getfenv()
-        { HOOK_OFFSET(0x1477B1610), LuaDummy }, // setfenv()
-        { HOOK_OFFSET(0x1477B1790), LuaDummy }, // rawequal()
-        { HOOK_OFFSET(0x1477B1900), LuaDummy }, // rawget()
-        { HOOK_OFFSET(0x1477B1B60), LuaDummy }, // rawset()
+        { HOOK_OFFSET(0x141227C50), LuaDummy }, // package.loadlib()
+        { HOOK_OFFSET(0x141222070), LuaDummy }, // dofile()
+        { HOOK_OFFSET(0x141221F80), LuaDummy }, // loadfile()
+        { HOOK_OFFSET(0x141221B50), LuaDummy }, // getfenv()
+        { HOOK_OFFSET(0x141221BA0), LuaDummy }, // setfenv()
+        { HOOK_OFFSET(0x141221C60), LuaDummy }, // rawequal()
+        { HOOK_OFFSET(0x141221CB0), LuaDummy }, // rawget()
+        { HOOK_OFFSET(0x141221D00), LuaDummy }, // rawset()
     };
     // clang-format on
 
@@ -820,20 +820,18 @@ void Program::InitializeGameHooks()
 
 void Program::InitializeGamePatches()
 {
-    // MemoryUtils::Nop(HOOK_OFFSET(0x140D61FB4), 9);  // TEMP Dedicated Server packet hash check
+    // MemoryUtils::Nop(HOOK_OFFSET(0x140D63A74), 9);  // TEMP Dedicated Server packet hash check
     // MemoryUtils::Nop(HOOK_OFFSET(0x146C3E027), 13); // TEMP Dedicated Server packet hash check
 
-    MemoryUtils::Nop(HOOK_OFFSET(0x14018B133), 6); // Allow Multiple Game Instances
-    MemoryUtils::Nop(HOOK_OFFSET(0x140235C2E), 6); // Enable All Console Commands
+    MemoryUtils::Nop(HOOK_OFFSET(0x14018B273), 6); // Allow Multiple Game Instances
+    MemoryUtils::Nop(HOOK_OFFSET(0x1402360AE), 6); // Enable All Console Commands
     
     BYTE ptch1[] { 0xEB };
-    MemoryUtils::Patch(HOOK_OFFSET(0x1418B64CC), ptch1, sizeof(ptch1));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1418B677C), ptch1, sizeof(ptch1));
 
     static intptr_t ptrs[] = { 
-        0x14308A430,
-        0x143089BB0,
-        0x1430898A0,
-        0x143089960,
+        0x14308AE10,
+        0x14308A5B0,
         0
     };
 

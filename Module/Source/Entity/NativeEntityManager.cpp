@@ -37,20 +37,20 @@ public:
     char _buf3[0x120];
 };
 
-TL_DECLARE_FUNC(0x1469FB4E0, EntityCreationInfo*, EntityCreationInfo_ctorClient, EntityCreationInfo* inst, GameObjectData* data,
+TL_DECLARE_FUNC(0x140CC1240, EntityCreationInfo*, EntityCreationInfo_ctorClient, EntityCreationInfo* inst, GameObjectData* data,
     EntityBus* bus, const LinearTransform& transform);
-TL_DECLARE_FUNC(0x14692B350, EntityCreationInfo*, EntityCreationInfo_ctorServer, EntityCreationInfo* inst, GameObjectData* data,
+TL_DECLARE_FUNC(0x140C609A0, EntityCreationInfo*, EntityCreationInfo_ctorServer, EntityCreationInfo* inst, GameObjectData* data,
     EntityBus* bus, const LinearTransform& transform);
 
-TL_DECLARE_FUNC(0x145425C10, __int64, TypeBuilderCtorHk, __int64 a1, void* a2, void* a3, int a4, char a5);
-TL_DECLARE_FUNC(0x1401CD020, TypeInfo*, TypeBuilderBuildHk, void* inst, const ClassInfoAsset* asset);
-TL_DECLARE_FUNC(0x14543CE20, TypeInfo*, TypeBuilderInternalBuildClassStubHk, __int64* a1, __int64 context, const ClassInfoAsset& asset);
-TL_DECLARE_FUNC(0x14543AD40, void*, PropertyReaderBaseGetHk, const PropertyReaderBase* inst);
-TL_DECLARE_FUNC(0x14114C290, void, FullEntityBusInternalFireEventHk, void* inst, const DataContainer* data, const EntityEvent* entityEvent);
-TL_DECLARE_FUNC(0x1467C9550, NativeEntity*, EntityCreator_createConsoleCommandEntity, void* entityCreator, void* createInfo);
+TL_DECLARE_FUNC(0x1401CBE80, __int64, TypeBuilderCtorHk, __int64 a1, void* a2, void* a3, int a4, char a5);
+TL_DECLARE_FUNC(0x1401CD160, TypeInfo*, TypeBuilderBuildHk, void* inst, const ClassInfoAsset* asset);
+TL_DECLARE_FUNC(0x1401D2060, TypeInfo*, TypeBuilderInternalBuildClassStubHk, __int64* a1, __int64 context, const ClassInfoAsset& asset);
+TL_DECLARE_FUNC(0x1401D0480, void*, PropertyReaderBaseGetHk, const PropertyReaderBase* inst);
+TL_DECLARE_FUNC(0x14114DD50, void, FullEntityBusInternalFireEventHk, void* inst, const DataContainer* data, const EntityEvent* entityEvent);
+TL_DECLARE_FUNC(0x140B67F50, NativeEntity*, EntityCreator_createConsoleCommandEntity, void* entityCreator, void* createInfo);
 
 TL_DECLARE_FUNC(
-    0x1474DA700, NativeEntity*, EntityFactory_internalCreateEntity, const EntityCreationInfo& info, const DataContext& dataContext);
+    0x14117FF30, NativeEntity*, EntityFactory_internalCreateEntity, const EntityCreationInfo& info, const DataContext& dataContext);
 
 KyberTypeInfo::KyberTypeInfo(const char* name, const char* parent)
 {
@@ -140,7 +140,7 @@ TypeInfoFieldData* CreateFieldData(const char* name, TypeInfoAsset* typeAsset, T
 void* CreateTypeBuilder()
 {
     __int64* typeBuilder = (__int64*)FB_STATIC_ARENA->alloc(24 * sizeof(__int64));
-    TypeBuilderCtorHk((__int64)typeBuilder, FB_STATIC_ARENA, (void*)0x143AF5160, 0, 1);
+    TypeBuilderCtorHk((__int64)typeBuilder, FB_STATIC_ARENA, (void*)0x143AF7160, 0, 1);
     return typeBuilder;
 }
 
@@ -184,7 +184,7 @@ const TypeInfo* TypeBuilderInternalFindTypeHk(void* a1, const Guid& guid)
 
 void EntityManager::RegisterNativeTypeInfo()
 {
-    TypeInfo* firstTypeInfo = (TypeInfo*)0x144742650;
+    TypeInfo* firstTypeInfo = (TypeInfo*)0x1447449C0;
     for (TypeInfo* info = firstTypeInfo; info; info = info->next)
     {
         m_nativeTypeInfo[info->getName()] = info;
@@ -822,14 +822,14 @@ EntityManager::EntityManager()
 
 void EntityManager::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x14543CD40), TypeBuilderInternalBuildHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1453DA890), TypeBuilderInternalFindTypeHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1454CF070), ArrayTypeInfoCtorHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1453DB400), NativeTypeRegistryInitHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x145442740), PropertyReaderBaseSetFromDataBusPeerHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401D1700), TypeBuilderInternalBuildHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401AB300), TypeBuilderInternalFindTypeHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x14023AEA0), ArrayTypeInfoCtorHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401AB540), NativeTypeRegistryInitHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1401D6D00), PropertyReaderBaseSetFromDataBusPeerHk);
 
     BYTE ptch[] = { 0xEB };
-    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0D03), (void*)ptch, sizeof(ptch));
-    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0D5B), (void*)ptch, sizeof(ptch));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0E43), (void*)ptch, sizeof(ptch));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1401D0E9B), (void*)ptch, sizeof(ptch));
 }
 } // namespace Kyber

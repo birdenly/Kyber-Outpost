@@ -27,7 +27,7 @@ public:
     virtual void* getTypes(uint32_t& count) const = 0;
 };
 
-TL_DECLARE_FUNC(0x1454B6B10, ResourceLoader*, ResourceManager_getLoader, uint32_t nameHash, void* flags, uint32_t* rangeCountPerResource);
+TL_DECLARE_FUNC(0x140220370, ResourceLoader*, ResourceManager_getLoader, uint32_t nameHash, void* flags, uint32_t* rangeCountPerResource);
 
 void ResourceManagerAddLoaderHk(ResourceLoader* loader)
 {
@@ -718,8 +718,8 @@ ResourceMerger::ResourceMerger()
 {
     // clang-format off
     HookTemplate hookOffsets[] = {
-        { HOOK_OFFSET(0x14021ED40), ResourceManagerAddLoaderHk },
-        { HOOK_OFFSET(0x147C86050), ShaderBlockDepotLoaderFixupTurboBulkHk },
+        { HOOK_OFFSET(0x14021F1C0), ResourceManagerAddLoaderHk },
+        { HOOK_OFFSET(0x141528AA0), ShaderBlockDepotLoaderFixupTurboBulkHk },
     };
     // clang-format on
 

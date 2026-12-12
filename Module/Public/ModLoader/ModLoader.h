@@ -76,7 +76,7 @@ public:
     void* map;          // 0x0088
 };                      // Size: 0x0090
 
-TL_DECLARE_FUNC(0x1454D8360, void, CasFileMap_addEntry, void* map, SuperBundleEntry*& entry, __int64 a3, uint64_t* file);
+TL_DECLARE_FUNC(0x140243090, void, CasFileMap_addEntry, void* map, SuperBundleEntry*& entry, __int64 a3, uint64_t* file);
 
 class FileSuperBundleManager
 {

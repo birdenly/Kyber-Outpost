@@ -35,5 +35,5 @@ struct FrameInfo
     };
 };
 
-TL_DECLARE_FUNC(0x1401FD460, FrameInfo, Frame_getCurrent);
+TL_DECLARE_FUNC(0x1401FD5A0, FrameInfo, Frame_getCurrent);
 } // namespace Kyber

@@ -185,7 +185,7 @@ void ChatSystemProcessIncomingMessageHk(ChatChannel channel, const char* message
 
 void ChatFilter::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x1484AB3E0), ChatSystemProcessAndSendChatMessageHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x1484A9250), ChatSystemProcessIncomingMessageHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x141941020), ChatSystemProcessAndSendChatMessageHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x14193DC90), ChatSystemProcessIncomingMessageHk);
 }
 } // namespace Kyber

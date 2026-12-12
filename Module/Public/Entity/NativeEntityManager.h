@@ -25,7 +25,7 @@ struct DataContext
     {}
 };
 
-TL_DECLARE_FUNC(0x1471DF800, void, DataContext_ctor, void* entityBus, DataContext* dcOut);
+TL_DECLARE_FUNC(0x14114A3F0, void, DataContext_ctor, void* entityBus, DataContext* dcOut);
 
 #pragma pack(push, 1)
 class CacheData
@@ -78,9 +78,9 @@ struct PropertyReaderBase
     const void* Get() const;
 };
 
-TL_DECLARE_FUNC(0x145442490, void, PropertyReaderBase_set, PropertyReaderBase* inst, const DataContext* dc, const DataContainer* data, int fieldNameHash,
+TL_DECLARE_FUNC(0x1401D6C60, void, PropertyReaderBase_set, PropertyReaderBase* inst, const DataContext* dc, const DataContainer* data, int fieldNameHash,
     const TypeInfo* typeInfo, const void* defaultValue);
-TL_DECLARE_FUNC(0x14543AD40, void*, PropertyReaderBase_get, const PropertyReaderBase* inst);
+TL_DECLARE_FUNC(0x1401D0480, void*, PropertyReaderBase_get, const PropertyReaderBase* inst);
 
 template<typename T>
 struct PropertyReader : PropertyReaderBase
@@ -91,10 +91,10 @@ struct PropertyReader : PropertyReaderBase
     }
 };
 
-TL_DECLARE_FUNC(0x14543C580, void, PropertyWriterBase_init, PropertyWriterBase* inst, const DataContext* dc, const DataContainer* data,
+TL_DECLARE_FUNC(0x1401D1290, void, PropertyWriterBase_init, PropertyWriterBase* inst, const DataContext* dc, const DataContainer* data,
     int fieldNameHash, const TypeInfo* typeInfo, const void* defaultValue, bool writeValue);
-TL_DECLARE_FUNC(0x14543DC00, void*, PropertyWriterBase_get, const PropertyWriterBase* inst);
-TL_DECLARE_FUNC(0x14543E700, void*, PropertyWriterBase_set, const PropertyWriterBase* inst, const void* value, bool callListeners);
+TL_DECLARE_FUNC(0x1401D44B0, void*, PropertyWriterBase_get, const PropertyWriterBase* inst);
+TL_DECLARE_FUNC(0x1401D52D0, void*, PropertyWriterBase_set, const PropertyWriterBase* inst, const void* value, bool callListeners);
 #pragma pack(pop)
 
 template<typename T>

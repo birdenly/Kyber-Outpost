@@ -82,7 +82,7 @@ public:
     uint8_t length;
 };
 
-TL_DECLARE_FUNC(0x145460CC0, __int64, networkAddressToString, const SocketAddr* addr, StringBuilder& stringBuilder);
+TL_DECLARE_FUNC(0x1401E99A0, __int64, networkAddressToString, const SocketAddr* addr, StringBuilder& stringBuilder);
 
 struct PacketInfo
 {

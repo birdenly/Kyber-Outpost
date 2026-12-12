@@ -22,9 +22,9 @@ struct GameEventSquadChange
     uint64_t groupSize;
 };
 
-TL_DECLARE_FUNC(0x1418CF6E0, void, GroupManager_addEvent, void* inst, GameEventSquadChange& event);
-TL_DECLARE_FUNC(0x148E354D0, void, ServerSquadManagerEntity_applyPlayerSquad, NativeEntity* inst, ServerPlayer* player);
-TL_DECLARE_FUNC(0x141BC2380, void, ServerSquadManagerEntity_removePlayerFromSquad, NativeEntity* inst, ServerPlayer* player);
+TL_DECLARE_FUNC(0x1418CF990, void, GroupManager_addEvent, void* inst, GameEventSquadChange& event);
+TL_DECLARE_FUNC(0x141BB8F80, void, ServerSquadManagerEntity_applyPlayerSquad, NativeEntity* inst, ServerPlayer* player);
+TL_DECLARE_FUNC(0x141BC2600, void, ServerSquadManagerEntity_removePlayerFromSquad, NativeEntity* inst, ServerPlayer* player);
 
 ServerSquadManager::ServerSquadManager(EventManager* eventManager)
 {
@@ -300,13 +300,13 @@ bool ServerInternalChatSystemCheckInSameGroup(void* inst, uint64_t playerA, uint
 
 void ServerSquadManager::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x1418C5960), ServerSquadEventSystemCtorHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x148A4F530), ServerAutoTeamEntityEventHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x148EC1C70), ServerInternalChatSystemCheckInSameGroup);
+    HookManager::CreateHook(HOOK_OFFSET(0x1418C5C10), ServerSquadEventSystemCtorHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x141B0CCE0), ServerAutoTeamEntityEventHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x141C24C40), ServerInternalChatSystemCheckInSameGroup);
 
     // Disable blaze communication
     uint8_t zero = 0x00;
-    MemoryUtils::Patch(HOOK_OFFSET(0x143FEB970), &zero, 1);
+    MemoryUtils::Patch(HOOK_OFFSET(0x143FEDB30), &zero, 1);
 
     // MemoryUtils::Nop(HOOK_OFFSET(0x148E355EC), 6); // disable check for if player is already in a squad
 };

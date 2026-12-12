@@ -21,9 +21,9 @@ using PlayerStatsMap = std::map<std::string, float>;
 class PersistentStorageTemplate
 {
 public:
-    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140A7B9D0, uint32_t, GetCount)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1467D3220, const char*, GetName, (offset), uint32_t offset)
-    KB_DECLARE_GAMEMEMBERFUNC(0x1467D32D0, uint32_t, GetOffset, (name), const char* name)
+    KB_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140A7D240, uint32_t, GetCount)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140B6C5E0, const char*, GetName, (offset), uint32_t offset)
+    KB_DECLARE_GAMEMEMBERFUNC(0x140B6C600, uint32_t, GetOffset, (name), const char* name)
 };
 
 class PersistentStorage

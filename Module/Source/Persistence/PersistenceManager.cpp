@@ -15,8 +15,8 @@
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x1483EFEB0, __int64, ReplicatePersistence, void* inst, ServerPlayer* player);
-TL_DECLARE_FUNC(0x1483EA700, int32_t, ServerPersistenceUnlocksGetBitIndex, intptr_t inst, const Guid& guid);
+TL_DECLARE_FUNC(0x1418B3130, __int64, ReplicatePersistence, void* inst, ServerPlayer* player);
+TL_DECLARE_FUNC(0x1418AE130, int32_t, ServerPersistenceUnlocksGetBitIndex, intptr_t inst, const Guid& guid);
 
 enum
 {
@@ -63,7 +63,7 @@ void ServerPlayerSetUnlock(ServerPlayer* player, const Guid& guid, bool value)
     FBBitArray* bitArray = new (FB_SERVER_ARENA) FBBitArray(unlockCount);
     memcpy(bitArray->m_bits, extent->m_unlockArray.m_bits, 4 * bitArray->m_dwordCount);
 
-    uint32_t index = ServerPersistenceUnlocksGetBitIndex(*reinterpret_cast<__int64*>(0x143ED4480), guid);
+    uint32_t index = ServerPersistenceUnlocksGetBitIndex(*reinterpret_cast<__int64*>(0x143ED6600), guid);
 
     uint32_t* bits = bitArray->m_bits;
     uint32_t elementIndex = index / 32;
@@ -253,8 +253,8 @@ void PersistenceManager::SavePlayerStats(ServerPlayer* player, const PlayerStats
 void PersistenceManager::Initialize()
 {
     HookTemplate hookOffsets[] = {
-        { HOOK_OFFSET(0x1418A81A0), InitUnlockArrayHk },
-        { HOOK_OFFSET(0x1483F0160), LoadPlayerPersistenceHk },
+        { HOOK_OFFSET(0x1418A8450), InitUnlockArrayHk },
+        { HOOK_OFFSET(0x1418B32B0), LoadPlayerPersistenceHk },
     };
 
     for (HookTemplate& hook : hookOffsets)
@@ -275,10 +275,10 @@ void PersistenceManager::Initialize()
     if (g_program->m_isDedicatedServer)
     {
         BYTE ptch[] = { 0x74 };
-        MemoryUtils::Patch(HOOK_OFFSET(0x1418B6ECC), (void*)ptch, sizeof(ptch));
+        MemoryUtils::Patch(HOOK_OFFSET(0x1418B717C), (void*)ptch, sizeof(ptch));
     }
 
     BYTE ptch2[] = { 0x0F, 0x85 };
-    MemoryUtils::Patch(HOOK_OFFSET(0x1418B6ED5), (void*)ptch2, sizeof(ptch2));
+    MemoryUtils::Patch(HOOK_OFFSET(0x1418B7185), (void*)ptch2, sizeof(ptch2));
 }
 } // namespace Kyber

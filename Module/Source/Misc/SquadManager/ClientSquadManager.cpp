@@ -122,7 +122,7 @@ bool UnkClientGameGroupStatusEntityContainerUpdateHk(UnkUpdaterContainer* contai
 
 void ClientSquadManager::InitializeHooks()
 {
-    HookManager::CreateHook(HOOK_OFFSET(0x148423170), ClientSquadEntityPlayerInSquadCheckHk);
-    HookManager::CreateHook(HOOK_OFFSET(0x141D35320), UnkClientGameGroupStatusEntityContainerUpdateHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x1418DB670), ClientSquadEntityPlayerInSquadCheckHk);
+    HookManager::CreateHook(HOOK_OFFSET(0x141D35510), UnkClientGameGroupStatusEntityContainerUpdateHk);
 };
 } // namespace Kyber

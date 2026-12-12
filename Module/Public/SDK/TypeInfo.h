@@ -1399,7 +1399,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1443FA1F0;
+        return (TypeInfo*)0x1443FC1F0;
     }
 };
 
@@ -1417,7 +1417,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1443FA0F0;
+        return (TypeInfo*)0x1443FC0F0;
     }
 };
 
@@ -1450,7 +1450,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1443F9FF0;
+        return (TypeInfo*)0x1443FBFF0;
     }
 
     virtual const char** getTypeName()
@@ -1626,7 +1626,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1446B1AB0;
+        return (TypeInfo*)0x1446AD4E0;
     }
 };
 
@@ -1638,7 +1638,7 @@ public:
 
     TypeInfo* getType() const override
     {
-        return (TypeInfo*)0x1446B19B0;
+        return (TypeInfo*)0x1446AEC60;
     }
 };
 
