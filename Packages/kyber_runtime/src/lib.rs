@@ -1,7 +1,6 @@
 //! Local game runtime shared by the Outpost launcher and CLI.
 //! No account client, license server, LSX server or background service.
 pub mod discovery;
-pub mod license;
 pub mod process;
 mod configuration;
 
@@ -37,7 +36,7 @@ fn lan_profile_id(name: &str) -> String {
         hash ^= u64::from(byte);
         hash = hash.wrapping_mul(1099511628211);
     }
-    // Local SDK identity, independent of the owner of the existing activation.
+    // Local SDK identity derived deterministically from the nickname.
     // Keep it positive and exactly representable by the game's UI.
     ((hash & ((1u64 << 52) - 1)) | (1u64 << 52)).to_string()
 }

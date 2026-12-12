@@ -44,7 +44,7 @@ pub async fn start_game(game_slug: String, game_path_override: Option<String>, g
 pub async fn wait_for_kyber_module(pid: u32, path: String) -> anyhow::Result<()> {
     let deadline = Instant::now() + Duration::from_secs(30);
     loop {
-        if !runtime::process::is_running(pid)? { bail!("The game exited before Kyber.dll was loaded. Check its local Denuvo activation."); }
+        if !runtime::process::is_running(pid)? { bail!("The game exited before Kyber.dll was loaded. Check that the game is updated to the no-Denuvo build and prepared with setup_outpost.bat."); }
         if runtime::process::module_loaded(pid, Path::new(&path))? { return Ok(()); }
         if Instant::now() >= deadline { bail!("The offline emulator did not load Kyber.dll within 30 seconds. Check the game installation and DLL dependencies."); }
         tokio::time::sleep(Duration::from_millis(100)).await;

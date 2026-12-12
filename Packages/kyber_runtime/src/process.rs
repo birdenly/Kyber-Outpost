@@ -21,10 +21,8 @@ pub fn start_game(slug: &str, path_override: Option<&str>, arguments: Vec<String
     let module = env::var_os("KYBER_MODULE_PATH").map(PathBuf::from)
         .or_else(|| env::current_exe().ok().map(|path| path.with_file_name("Kyber.dll")))
         .context("Could not locate the bundled Kyber.dll")?;
-    // This remains a read of the machine's existing activation, never a renewal.
-    let license = super::license::load_local_license()?;
     let profile = super::local_profile();
-    super::configuration::prepare(&path, &module, &license.game_token, &profile)?;
+    super::configuration::prepare(&path, &module, &profile)?;
     let today = chrono::Utc::now();
     let time = (104729 * today.year() as u32) ^ (224737 * today.month()) ^ (350377 * today.day());
     let handshake = time ^ (time << 16) ^ (time >> 16);
@@ -44,7 +42,7 @@ pub fn start_game(slug: &str, path_override: Option<&str>, arguments: Vec<String
         .env("EALaunchOfflineMode", "true")
         .env("EALaunchUserAuthToken", "lan_offline_token")
         .env("EAAccessTokenJWS", "lan_offline_token")
-        .env("EASecureLaunchTokenTemp", &license.user_id)
+        .env("EASecureLaunchTokenTemp", &profile.id)
         .env("EARtPLaunchCode", handshake.to_string())
         .env("EASteamProxyIpcPort", "0")
         .env("ContentId", super::CONTENT_ID)

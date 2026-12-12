@@ -34,7 +34,7 @@ Kyber Outpost adds these features to the original Kyber workflow:
 - **Local player profiles:** choose a nickname in the Launcher at the start or by clicking on your username top right.
 - **LAN mod sharing:** synchronize the host's selected mods over the local network. This mean one player can download the mods and transfer to others instead of, for example, downloading 4x.
 - **Portable installation:** runs Kyber Outpost directly from the game folder, with automatic detection of the adjacent executable.
-- **Automatic emulator configuration:** maintain `anadius.cfg`, including file hashes and the local player profile.
+- **Automatic emulator configuration:** maintain `anadius.cfg` with the local player profile and `Kyber.dll` path.
 - **Standalone local launch:** start games without an EA account.
 
 Matches use your local network. Internet is only needed for installing/updating the game and downloading new mods.
@@ -77,7 +77,6 @@ Your folder should now contain the prepared game executable, `anadius64.dll`, an
 STAR WARS Battlefront II\
 |-- starwarsbattlefrontii.exe
 |-- starwarsbattlefrontii.exe.backup
-|-- dbdata.dll
 |-- anadius64.dll
 |-- kyber_launcher.exe
 |-- Kyber.dll
@@ -159,7 +158,6 @@ Unlike KYBER (which used its own registered SSO key), **Kyber Outpost** authenti
 | Unwrapper fails | Check its output, support files, and that the input is the original executable. |
 | Configuration cannot be saved | Give your Windows user Modify permission for the game folder and `anadius.cfg`. Program Files gave me problems with this. |
 | Crash on startup / mismatched game version | Make sure the game is updated to the latest no-Denuvo build. Older Denuvo executables have different memory offsets and are not compatible with this `Kyber.dll`. |
-| Bad DLL hash | Start through Outpost to calculate the hashes. Check that `dbdata.dll` exists in the game folder. |
 | Room missing or connection fails | Check both firewalls, the host's IP address, and Wi-Fi client isolation. Try DIRECT IP. |
 | Missing VanillaBundleAggregation.kb | Supply the compatible file next to `Kyber.dll` or launch without mods. This also applies to players joining with `kyber_cli`, which needs the file whenever the host has mods. |
 
