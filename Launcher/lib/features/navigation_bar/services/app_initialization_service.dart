@@ -15,7 +15,11 @@ import 'package:kyber_launcher/features/maxima/providers/maxima_cubit.dart';
 import 'package:kyber_launcher/features/mods/dialogs/move_directory_dialog.dart';
 import 'package:kyber_launcher/features/mods/services/mod_service.dart';
 import 'package:kyber_launcher/features/navigation_bar/dialogs/disable_comp_mode_dialog.dart';
+import 'package:kyber_launcher/features/navigation_bar/dialogs/game_executable_warning_dialog.dart';
+import 'package:kyber_launcher/features/navigation_bar/helper/game_executable_validator.dart';
 import 'package:kyber_launcher/features/navigation_bar/helper/protocol_helper.dart';
+import 'package:kyber_launcher/gen/rust/api/outpost.dart' as outpost;
+import 'package:path/path.dart' as p;
 import 'package:kyber_launcher/features/nexusmods/widgets/graphql_provider.dart';
 import 'package:kyber_launcher/features/server_moderation/providers/moderation_servers_cubit.dart';
 import 'package:kyber_launcher/features/setup/dialogs/rules_dialog.dart';
@@ -62,6 +66,7 @@ class AppInitializationService {
     _connectToSessionService(context);
 
     await _checkCompatibilityMode(context);
+    await _checkGameExecutable(context);
     await showRulesDialog(context);
     await _showPlatformWarnings();
     await _validateModDirectory(context);
@@ -75,6 +80,36 @@ class AppInitializationService {
       await showKyberDialog(
         context: context,
         builder: (_) => const DisableCompModeDialog(),
+      );
+      exit(0);
+    }
+  }
+
+  static Future<void> _checkGameExecutable(BuildContext context) async {
+    if (!Platform.isWindows || !context.mounted) return;
+
+    String? exePath;
+    try {
+      final gameDir = outpost.getGameDir(gameSlug: 'star-wars-battlefront-2');
+      exePath = p.join(gameDir, 'starwarsbattlefrontii.exe');
+    } catch (e) {
+      _logger.fine('Skipping executable check (game directory not found): $e');
+      return;
+    }
+
+    final result = GameExecutableValidator.inspectFile(exePath);
+    if (result.status == GameExecutableStatus.notUnwrapped ||
+        result.status == GameExecutableStatus.unsupportedVersion) {
+      _logger.warning(
+        'Game executable check returned ${result.status.name} for $exePath '
+        '(ts=${result.timeDateStamp?.toRadixString(16)}, '
+        'img=${result.sizeOfImage?.toRadixString(16)}, '
+        'anadius64=${result.importsAnadius64})',
+      );
+      if (!context.mounted) return;
+      await showKyberDialog(
+        context: context,
+        builder: (_) => GameExecutableWarningDialog(result: result),
       );
       exit(0);
     }
