@@ -128,7 +128,7 @@ https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actua
 ![Screenshot 3](assets/prints/star3.png)
 ![Screenshot 5](assets/prints/star5.png)
 
-More screenshots are available in the [screenshots folder](assets/prints/), all screenshots are multiple instances on one PC connecting with LAN.
+More screenshots are available in the [screenshots folder](assets/prints/), all screenshots are multiple instances (using my split screen mod, no AI used for it) on one PC connecting with LAN.
 
 ## Virtual LAN
 
