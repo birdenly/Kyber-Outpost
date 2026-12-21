@@ -44,7 +44,7 @@ class TitleBar extends StatelessWidget {
                 border: Border.all(color: kActiveColor),
               ),
               child: Text(
-                'LAN EDITION',
+                'LAN',
                 style: TextStyle(
                   fontFamily: FontFamily.battlefrontUI,
                   fontSize: 11,

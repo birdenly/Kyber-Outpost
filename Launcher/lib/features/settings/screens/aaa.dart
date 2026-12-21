@@ -10,7 +10,7 @@ import 'package:kyber_launcher/gen/fonts.gen.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 const credits = <String, Map<String, List<String>>>{
-  'KYBER OUTPOST (LAN EDITION)': {
+  'KYBER OUTPOST (LAN)': {
     'FORK & LAN MAINTAINER': ['Birden'],
   },
   'KYBER TEAM': {

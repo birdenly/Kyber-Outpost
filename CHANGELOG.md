@@ -1,6 +1,6 @@
 # Changelog
 
-## Kyber Outpost (LAN Edition)
+## Kyber Outpost (LAN)
 
 - Converted Launcher, CLI, and Module (`Kyber.dll`) to a self-contained offline/LAN architecture.
 - Added automatic local game discovery, offline emulator configuration (`anadius.cfg`), and local player profiles.

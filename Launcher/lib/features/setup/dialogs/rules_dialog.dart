@@ -11,7 +11,7 @@ import 'package:kyber_launcher/shared/ui/dialog/kyber_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 const _rules = '''
-When using Kyber Outpost (LAN Edition), keep the following guidelines in mind:
+When using Kyber Outpost (LAN), keep the following guidelines in mind:
 
 - **Play Only With Trusted People**:  
   Only host or join LAN / virtual LAN rooms and download shared mods from players you know and trust.
