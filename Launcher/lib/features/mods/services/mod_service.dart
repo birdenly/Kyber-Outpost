@@ -56,10 +56,15 @@ class ModService with ChangeNotifier {
     _paused = paused;
   }
 
-  static String getBasePath() => Preferences.general.modsPath;
+  static String getBasePath() {
+    final envOverride = Platform.environment['KYBER_MODS_DIR']?.trim();
+    if (envOverride != null && envOverride.isNotEmpty) {
+      return envOverride;
+    }
+    return Preferences.general.modsPath;
+  }
 
-  static Directory getBasePathAsDir() =>
-      Directory(Preferences.general.modsPath);
+  static Directory getBasePathAsDir() => Directory(getBasePath());
 
   @override
   void dispose() {

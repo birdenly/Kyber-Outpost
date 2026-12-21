@@ -34,6 +34,11 @@ class FileHelper {
   }
 
   static Directory getModsDirectory() {
+    final envOverride = Platform.environment['KYBER_MODS_DIR']?.trim();
+    if (envOverride != null && envOverride.isNotEmpty) {
+      return Directory(envOverride);
+    }
+
     final baseDir = Directory(
       Platform.isWindows
           ? '${Platform.environment['APPDATA']}\\KyberOutpost\\Mods'
@@ -44,12 +49,6 @@ class FileHelper {
   }
 
   static Directory getCollectionDirectory() {
-    final baseDir = Directory(
-      Platform.isWindows
-          ? '${Platform.environment['APPDATA']}\\KyberOutpost\\Mods'
-          : '${Platform.environment['HOME']}/.local/share/kyber-outpost/mods',
-    );
-
-    return baseDir;
+    return getModsDirectory();
   }
 }

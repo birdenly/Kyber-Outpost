@@ -47,6 +47,11 @@ class StartGameCommand extends Command<int> {
         help: 'Specify the Mod Collection file to use',
         valueHelp: 'path/to/collection.kmodcollection',
       )
+      ..addOption(
+        'mods-dir',
+        help: 'Override the directory used for loading and caching mods',
+        valueHelp: 'path/to/mods',
+      )
       ..addOption('game-path', help: 'Specify the game path')
       ..addMultiOption(
         'game-args',
@@ -159,11 +164,17 @@ class StartGameCommand extends Command<int> {
         (await KyberNetworkHelper.findAvailablePort()).toString();
     Env.set('KYBER_INTERFACE_PORT', kyberPort);
 
+    final modsDirOverride = (argResults?['mods-dir'] as String?)?.trim();
+    final effectiveModsDir =
+        (modsDirOverride != null && modsDirOverride.isNotEmpty)
+        ? modsDirOverride
+        : CollectionHelper().getModsDirectory();
+
     ModData? modData;
     var gameplayMods = <FrostyMod>[];
     if (collectionFile != null) {
       final metaData = await ModCollection.readCollection(collectionFile);
-      final dir = CollectionHelper().getModsDirectory();
+      final dir = effectiveModsDir;
       final mods = CollectionHelper().getModsList(metaData);
       (gameplayMods, modData) = _buildModData(dir, mods);
     } else if (rawModsPath != null) {
@@ -188,6 +199,7 @@ class StartGameCommand extends Command<int> {
       final synced = await _syncLanMods(
         joinServerByIP.ip,
         httpPortArg ?? (joinServerByIP.port + 2),
+        modsDirOverride: effectiveModsDir,
       );
       if (synced != null) {
         (gameplayMods, modData) = synced;
@@ -340,8 +352,9 @@ class StartGameCommand extends Command<int> {
 
   Future<(List<FrostyMod>, ModData)?> _syncLanMods(
     String hostIp,
-    int httpPort,
-  ) async {
+    int httpPort, {
+    String? modsDirOverride,
+  }) async {
     final dio = Dio(
       BaseOptions(
         baseUrl: 'http://$hostIp:$httpPort',
@@ -356,7 +369,9 @@ class StartGameCommand extends Command<int> {
       final rawMods = data['mods'];
       if (rawMods is! List || rawMods.isEmpty) return null;
 
-      final modsDir = CollectionHelper().getModsDirectory();
+      final modsDir = (modsDirOverride != null && modsDirOverride.isNotEmpty)
+          ? modsDirOverride
+          : CollectionHelper().getModsDirectory();
       await Directory(modsDir).create(recursive: true);
 
       final modPaths = <String>[];
