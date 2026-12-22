@@ -372,9 +372,24 @@ class StartGameCommand extends Command<int> {
       final modsDir = (modsDirOverride != null && modsDirOverride.isNotEmpty)
           ? modsDirOverride
           : CollectionHelper().getModsDirectory();
-      await Directory(modsDir).create(recursive: true);
+      final modsDirectory = Directory(modsDir);
+      await modsDirectory.create(recursive: true);
+
+      // Index existing .fbmod files recursively so mods inside collection
+      // subfolders are reused instead of re-downloaded to the root folder.
+      final existingByName = <String, List<File>>{};
+      await for (final entity in modsDirectory.list(
+        recursive: true,
+        followLinks: false,
+      )) {
+        if (entity is File && entity.path.toLowerCase().endsWith('.fbmod')) {
+          final key = basename(entity.path).toLowerCase();
+          existingByName.putIfAbsent(key, () => []).add(entity);
+        }
+      }
 
       final modPaths = <String>[];
+      var reusedCount = 0;
       for (final item in rawMods) {
         if (item is! Map) continue;
         final rawFilename = item['filename']?.toString();
@@ -385,27 +400,41 @@ class StartGameCommand extends Command<int> {
         }
 
         final safeName = basename(rawFilename);
-        final destFile = File(join(modsDir, safeName));
-        final needsDownload =
-            !destFile.existsSync() ||
-            (expectedSize != null &&
-                expectedSize > 0 &&
-                destFile.lengthSync() != expectedSize);
-        if (needsDownload) {
-          _logger.info(
-            'Downloading LAN mod $safeName from $hostIp:$httpPort...',
-          );
-          final tmpPath = '${destFile.path}.downloading';
-          await dio.download('/lan/mods/$index', tmpPath);
-          final tmpFile = File(tmpPath);
-          if (destFile.existsSync()) destFile.deleteSync();
-          await tmpFile.rename(destFile.path);
+        final candidates =
+            existingByName[safeName.toLowerCase()] ?? const <File>[];
+        File? existingMatch;
+        for (final candidate in candidates) {
+          if (expectedSize == null ||
+              expectedSize <= 0 ||
+              candidate.lengthSync() == expectedSize) {
+            existingMatch = candidate;
+            break;
+          }
         }
+
+        if (existingMatch != null) {
+          modPaths.add(relative(existingMatch.path, from: modsDir));
+          reusedCount++;
+          continue;
+        }
+
+        final destFile = File(join(modsDir, safeName));
+        _logger.info(
+          'Downloading LAN mod $safeName from $hostIp:$httpPort...',
+        );
+        final tmpPath = '${destFile.path}.downloading';
+        await dio.download('/lan/mods/$index', tmpPath);
+        final tmpFile = File(tmpPath);
+        if (destFile.existsSync()) destFile.deleteSync();
+        await tmpFile.rename(destFile.path);
         modPaths.add(safeName);
       }
 
       if (modPaths.isEmpty) return null;
-      _logger.info('Synced ${modPaths.length} LAN mod(s) from host.');
+      _logger.info(
+        'Synced ${modPaths.length} LAN mod(s) from host '
+        '($reusedCount reused locally).',
+      );
       return _buildModData(modsDir, modPaths);
     } catch (e) {
       _logger.detail('No LAN mod manifest fetched from $hostIp:$httpPort ($e)');
