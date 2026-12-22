@@ -39,6 +39,23 @@ Kyber Outpost adds these features to the original Kyber workflow:
 
 Matches use your local network. Internet is only needed for installing/updating the game and downloading new mods.
 
+## Screenshots/Video/Kofi
+
+Click the image below to go to a yt tutorial. All screenshots are multiple instances (using my a nucleus handler, which was made with no AI) on one PC connecting with LAN.
+
+[![Playlist](https://img.youtube.com/vi/On6zUHOXADA/0.jpg)](https://www.youtube.com/watch?v=On6zUHOXADA)
+
+
+https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actually for different non-AI projects I do.
+
+### Screenshots
+
+![Screenshot 4](assets/prints/star4.png)
+![Screenshot 5](assets/prints/star5.png)
+![Screenshot 6](assets/prints/star6.png)
+
+More screenshots are available in the [screenshots folder](assets/prints/).
+
 ## How to play
 
 Repeat setup on each computer that will join the match.
@@ -118,17 +135,6 @@ Existing language settings and custom options are preserved. To select an instal
 4. Joining: On another computer, open **HOME**, refresh the server list, and select the host's room.
 
 If the room does not appear, use **DIRECT IP** with the host's local IPv4 address and game port, for example `192.168.1.50:25200`.
-
-## If you would like to give a thanks
-
-https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actually for different non-AI projects I do.
-
-### Screenshots
-
-![Screenshot 3](assets/prints/star3.png)
-![Screenshot 5](assets/prints/star5.png)
-
-More screenshots are available in the [screenshots folder](assets/prints/), all screenshots are multiple instances (using my split screen mod, no AI used for it) on one PC connecting with LAN.
 
 ## Virtual LAN
 
