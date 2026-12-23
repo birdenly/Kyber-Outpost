@@ -26,7 +26,7 @@
 
 ## Overview
 
-**Kyber Outpost** is a LAN version of [Kyber](https://github.com/ArmchairDevelopers/Kyber). It uses a combination of **anadius EA emulator** + Kyber to launch the game and lets you host or join matches on the same network. Besides downloading mods, nothing in the launcher requires internet. Kyber Outpost targets the latest updated (no-Denuvo) build of STAR WARS Battlefront II.
+**Kyber Outpost** is a fully LAN version of [Kyber](https://github.com/ArmchairDevelopers/Kyber). It uses a combination of **3rd party software** + Kyber to launch the game and lets you host or join matches on the same network. Besides downloading mods, nothing in the launcher requires internet. Kyber Outpost targets the latest updated (no-Denuvo) build of STAR WARS Battlefront II from the [EA Store](https://www.ea.com/games/starwars/star-wars-battlefront-2), everything was tested with it.
 
 Kyber Outpost adds these features to the original Kyber workflow:
 
@@ -34,10 +34,9 @@ Kyber Outpost adds these features to the original Kyber workflow:
 - **Local player profiles:** choose a nickname in the Launcher at the start or by clicking on your username top right.
 - **LAN mod sharing:** synchronize the host's selected mods over the local network. This mean one player can download the mods and transfer to others instead of, for example, downloading 4x.
 - **Portable installation:** runs Kyber Outpost directly from the game folder, with automatic detection of the adjacent executable.
-- **Automatic emulator configuration:** maintain `anadius.cfg` with the local player profile and `Kyber.dll` path.
-- **Standalone local launch:** start games without an EA account.
+- **Standalone local launch:** start games without an EA account, download the game once from one store (EA/Epic/Steam) and enjoy complete LAN gaming.
 
-Matches use your local network. Internet is only needed for installing/updating the game and downloading new mods.
+Matches use your local network. Internet is only needed for installing/updating the game from the downloaded store and downloading new mods.
 
 ## Screenshots/Video/Kofi
 
