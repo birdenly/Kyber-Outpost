@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:grpc/grpc.dart' hide Client;
 import 'package:kyber/kyber.dart';
 import 'package:kyber_cli/command_runner.dart';
 import 'package:kyber_cli/gen/api/outpost.dart';
@@ -13,6 +14,8 @@ import 'package:kyber_cli/utils/collection_helper.dart';
 import 'package:kyber_cli/utils/env_helper.dart';
 import 'package:kyber_cli/utils/extensions/server_mod_extension.dart';
 import 'package:kyber_cli/utils/kyber_grpc_server.dart';
+import 'package:kyber_cli/utils/lan/cli_lan_discovery.dart';
+import 'package:kyber_cli/utils/lan/cli_lan_mod_server.dart';
 import 'package:kyber_cli/utils/mod_helper.dart';
 import 'package:kyber_cli/utils/services/level_declaration_service.dart';
 import 'package:kyber_cli/utils/types/raw_mods.dart';
@@ -33,6 +36,16 @@ class StartServerCommand extends Command<int> {
         'max-players',
         defaultsTo: '40',
         help: 'Specify the maximum number of players',
+      )
+      ..addOption(
+        'server-port',
+        help: 'Specify the UDP game server port (default: 25200)',
+        valueHelp: '25200',
+      )
+      ..addOption(
+        'http-port',
+        help: 'Specify the TCP LAN HTTP mod server port (default: 25202)',
+        valueHelp: '25202',
       )
       ..addOption('mode', help: 'Specify the mode')
       ..addOption('map', help: 'Specify the map')
@@ -223,6 +236,7 @@ class StartServerCommand extends Command<int> {
 
     final rawModsPath = argResults?['raw-mods'] as String?;
     ModData? modData;
+    String? localModsDir;
     var gameplayMods = <FrostyMod>[];
     if (collectionFile != null) {
       final metaData = await ModCollection.readCollection(collectionFile);
@@ -230,6 +244,7 @@ class StartServerCommand extends Command<int> {
           modFolder ??
           argResults?['collection-mods-directory'] as String? ??
           CollectionHelper().getModsDirectory();
+      localModsDir = modsDir;
 
       final mods = CollectionHelper().getModsList(metaData);
       final apiMods = CollectionHelper().getModsList(
@@ -270,6 +285,7 @@ class StartServerCommand extends Command<int> {
       final rawMods = RawMods.fromJson(
         jsonDecode(data) as Map<String, dynamic>,
       );
+      localModsDir = rawMods.basePath;
       final fbMods = ModHelper.readFrostyMods(
         rawMods.modPaths.map((e) => join(rawMods.basePath, e)).toList(),
       );
@@ -343,77 +359,186 @@ class StartServerCommand extends Command<int> {
     final server = KyberGRPCServer();
     await server.start();
 
+    final gamePort = int.tryParse(
+          argResults?['server-port'] as String? ??
+              Platform.environment['KYBER_SERVER_PORT'] ??
+              '',
+        ) ??
+        25200;
+    final defaultHttpPort = gamePort - 25200 + CliLanModServer.kDefaultPort;
+    final preferredHttpPort = int.tryParse(
+          argResults?['http-port'] as String? ??
+              Platform.environment['KYBER_HTTP_PORT'] ??
+              '',
+        ) ??
+        defaultHttpPort;
+    Env.set('KYBER_SERVER_PORT', gamePort.toString());
+
     final maxPlayers = argResults?['max-players'] != null
         ? int.tryParse(argResults!['max-players'] as String) ?? 40
         : 40;
+    final effectiveMaxPlayers =
+        int.tryParse(
+          Platform.environment['KYBER_SERVER_MAX_PLAYERS'] ?? '',
+        ) ??
+        maxPlayers;
+    final serverPassword =
+        (Platform.environment['KYBER_SERVER_PASSWORD'] ??
+                argResults?['server-password'])
+            as String?;
+    final serverDescription =
+        (Platform.environment['KYBER_SERVER_DESCRIPTION'] ??
+                argResults?['server-description'])
+            as String?;
+    final effectiveRotation = mapRotation.isNotEmpty
+        ? mapRotation
+        : [
+            LevelSetup(
+              map:
+                  argResults?['map'] as String? ??
+                  'S5_1/Levels/MP/Geonosis_01/Geonosis_01',
+              mode:
+                  argResults?['mode'] as String? ?? 'HeroesVersusVillains',
+            ),
+          ];
+
     server.setInitializeRequest(
       InitializeRequest(
         modData: modData,
         startupCommands: startupCommands,
         startServer: StartServerRequest(
-          password:
-              (Platform.environment['KYBER_SERVER_PASSWORD'] ??
-                      argResults?['server-password'])
-                  as String?,
-          description:
-              (Platform.environment['KYBER_SERVER_DESCRIPTION'] ??
-                      argResults?['server-description'])
-                  as String?,
-          mapRotation: mapRotation.isNotEmpty
-              ? mapRotation
-              : [
-                  LevelSetup(
-                    map:
-                        argResults?['map'] as String? ??
-                        'S5_1/Levels/MP/Geonosis_01/Geonosis_01',
-                    mode:
-                        argResults?['mode'] as String? ??
-                        'HeroesVersusVillains',
-                  ),
-                ],
-          maxPlayers:
-              int.tryParse(
-                Platform.environment['KYBER_SERVER_MAX_PLAYERS'] ?? '',
-              ) ??
-              maxPlayers,
+          password: serverPassword,
+          description: serverDescription,
+          mapRotation: effectiveRotation,
+          maxPlayers: effectiveMaxPlayers,
           name: serverName,
         ),
       ),
     );
 
-    final pid = await startGame(
-      gameSlug: 'star-wars-battlefront-2',
-      gamePathOverride: argResults?['game-path'] as String?,
-      gameArgs: [],
+    final orderedLanMods = ModHelper.expandMods(gameplayMods)
+        .where((e) => !e.isCollection)
+        .toList();
+    final orderedServerMods =
+        orderedLanMods.map((e) => e.toServerMod()).toList();
+    final serverId = 'lan_host_${serverName}_$gamePort';
+
+    final lanModServer = CliLanModServer(logger: _logger);
+    final lanDiscovery = CliLanDiscoveryBroadcaster(logger: _logger);
+    await lanModServer.configureHostedServer(
+      serverId: serverId,
+      serverName: serverName,
+      description: serverDescription ?? 'LAN Dedicated Server',
+      creator: playerName,
+      requiresPassword: serverPassword != null && serverPassword.isNotEmpty,
+      maxPlayers: effectiveMaxPlayers > 0 ? effectiveMaxPlayers : 40,
+      levelSetup: effectiveRotation.first,
+      orderedMods: orderedLanMods,
+      gamePort: gamePort,
+      preferredHttpPort: preferredHttpPort,
+      basePath: localModsDir,
+    );
+    await lanDiscovery.startBroadcasting(
+      serverId: serverId,
+      name: serverName,
+      description: serverDescription ?? 'LAN Dedicated Server',
+      creator: playerName,
+      requiresPassword: serverPassword != null && serverPassword.isNotEmpty,
+      maxPlayers: effectiveMaxPlayers > 0 ? effectiveMaxPlayers : 40,
+      levelSetup: effectiveRotation.first,
+      mods: orderedServerMods,
+      gamePort: gamePort,
+      httpPort: lanModServer.port,
     );
 
-    final moduleDir = modulePath;
-    final moduleFile = join(moduleDir, 'Kyber.dll');
-    _logger
-      ..info('Game started with PID: $pid')
-      ..info('Injecting Kyber from $moduleFile');
+    Timer? statusTimer;
+    ClientGRPCService? grpcClient;
+    StreamSubscription<ProcessSignal>? sigintSub;
 
-    await waitForKyberModule(pid: pid, path: moduleFile);
+    Future<void> cleanup() async {
+      statusTimer?.cancel();
+      statusTimer = null;
+      await sigintSub?.cancel();
+      sigintSub = null;
+      try {
+        await grpcClient?.channel.shutdown();
+      } catch (_) {}
+      grpcClient = null;
+      await lanDiscovery.stop();
+      await lanModServer.stop();
+    }
 
-    sl.registerSingleton<MaximaGameInstance>(
-      MaximaGameInstance(
-        pid: pid,
-        mods: gameplayMods,
-      ),
-    );
+    try {
+      final pid = await startGame(
+        gameSlug: 'star-wars-battlefront-2',
+        gamePathOverride: argResults?['game-path'] as String?,
+        gameArgs: [],
+      );
 
-    final completion = Completer<void>();
-    gameEvents(pid: pid).distinct().listen(
-      (event) async {
-        if (event == 'GameRunning') {
-          _logger.success('Kyber started');
+      final moduleDir = modulePath;
+      final moduleFile = join(moduleDir, 'Kyber.dll');
+      _logger
+        ..info('Game started with PID: $pid')
+        ..info('Injecting Kyber from $moduleFile');
+
+      await waitForKyberModule(pid: pid, path: moduleFile);
+
+      sl.registerSingleton<MaximaGameInstance>(
+        MaximaGameInstance(
+          pid: pid,
+          mods: gameplayMods,
+        ),
+      );
+
+      final parsedKyberPort = int.tryParse(kyberPort);
+      if (parsedKyberPort != null) {
+        grpcClient = ClientGRPCService('127.0.0.1', parsedKyberPort);
+        statusTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
+          final client = grpcClient;
+          if (client == null) {
+            return;
+          }
+          try {
+            final info = await client.commonClient.getInfo(Empty());
+            if (info.hasServer()) {
+              lanDiscovery.updateHostedState(info.server);
+              lanModServer.updateHostedState(info.server);
+            }
+          } on GrpcError {
+            // Game may still be initializing or shutting down.
+          } catch (_) {}
+        });
+      }
+
+      final completion = Completer<void>();
+      sigintSub = ProcessSignal.sigint.watch().listen((_) {
+        if (!completion.isCompleted) {
+          completion.complete();
         }
-      },
-      onDone: completion.complete,
-      onError: (e) => completion.complete(),
-    );
+      });
 
-    await completion.future;
+      gameEvents(pid: pid).distinct().listen(
+        (event) async {
+          if (event == 'GameRunning') {
+            _logger.success('Kyber started');
+          }
+        },
+        onDone: () {
+          if (!completion.isCompleted) {
+            completion.complete();
+          }
+        },
+        onError: (_) {
+          if (!completion.isCompleted) {
+            completion.complete();
+          }
+        },
+      );
+
+      await completion.future;
+    } finally {
+      await cleanup();
+    }
 
     return ExitCode.success.code;
   }

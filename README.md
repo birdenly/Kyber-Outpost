@@ -141,6 +141,18 @@ For players on different networks, Outpost accepts Radmin VPN (`26.x.x.x`), Hama
 
 Allow the game and Launcher through the VPN adapter's firewall. The [firewall helper](tool/allow_lan_firewall.ps1) includes these address ranges. Virtual LAN gameplay has not yet been tested between two computers.
 
+## Dedicated Server (CLI)
+
+You can host a dedicated server without running the game client or Launcher using **`cli\kyber_cli.exe start_server`**:
+
+```text
+cli\kyber_cli.exe start_server --server-name "My LAN Server" --mode Mode1 --map S6_2/Geonosis_02/Levels/Geonosis_02/Geonosis_02 --max-players 40
+```
+
+This starts `starwarsbattlefrontii.exe` in dedicated server mode (`KYBER_DEDICATED_SERVER=1`) listening on **UDP 25200**. It skips the Launcher UI and client rendering, and exposes the server console (use `--hide-console` to hide it).
+
+See [DEDICATED_SERVER.md](DEDICATED_SERVER.md) for all options and the full list of modes and maps.
+
 ## Mods
 
 Downloading mods directly from the in-app browser requires a NexusMods account. **Other LAN players do not need a NexusMods account**, the host shares the required `.fbmod` files directly over the local network to other players if they dont have the mod.
